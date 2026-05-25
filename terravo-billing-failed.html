@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terravo — Payment Failed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0A0E1A;--ink2:#1C2340;--lime:#C8F53C;--lime2:#A8D820;--slate:#6B7A99;--mist:#F0F2F8;--white:#FFFFFF;--border:#E2E6F0;--red:#EF4444}
+html,body{min-height:100%;font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--white)}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(200,245,60,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(200,245,60,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.glow{position:fixed;top:0;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(239,68,68,0.06) 0%,transparent 60%);pointer-events:none;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:64px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-badge{width:26px;height:26px;border-radius:6px;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--white)}
+.center{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px 60px;text-align:center}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp 0.45s ease both}
+.fu1{animation-delay:0.05s}.fu2{animation-delay:0.13s}.fu3{animation-delay:0.21s}.fu4{animation-delay:0.29s}.fu5{animation-delay:0.37s}
+
+.error-ring{width:90px;height:90px;border-radius:50%;border:2px solid rgba(239,68,68,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;animation:shake 0.5s 0.2s ease both}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.error-inner{width:68px;height:68px;border-radius:50%;background:rgba(239,68,68,0.1);display:flex;align-items:center;justify-content:center;font-size:28px}
+
+.error-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:20px;padding:5px 14px;font-size:0.72rem;font-weight:700;color:#FCA5A5;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:18px}
+.f-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:10px}
+.f-sub{font-size:0.95rem;color:rgba(255,255,255,0.5);margin-bottom:32px;line-height:1.6;max-width:440px}
+
+/* Reason accordion */
+.reason-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px;max-width:440px;width:100%;margin:0 auto 28px;text-align:left}
+.reason-title{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:14px}
+.reason-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);cursor:pointer;transition:opacity 0.15s}
+.reason-item:last-child{border-bottom:none;padding-bottom:0}
+.reason-item:hover{opacity:0.8}
+.reason-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.reason-text{flex:1}
+.reason-name{font-size:0.84rem;font-weight:500;color:rgba(255,255,255,0.8);margin-bottom:2px}
+.reason-fix{font-size:0.75rem;color:rgba(255,255,255,0.4);line-height:1.4}
+.reason-active .reason-icon{background:rgba(200,245,60,0.12)}
+.reason-active .reason-name{color:var(--white)}
+
+/* Buttons */
+.f-btns{display:flex;flex-direction:column;gap:10px;max-width:440px;width:100%;margin:0 auto}
+.btn-lime{background:var(--lime);color:var(--ink);border:none;border-radius:10px;padding:14px 28px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;cursor:pointer;transition:all 0.2s;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-lime:hover{background:var(--lime2)}
+.btn-ghost{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.7);border-radius:10px;padding:13px 28px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;cursor:pointer;transition:all 0.2s;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-ghost:hover{background:rgba(255,255,255,0.12);color:var(--white)}
+.btn-text{background:none;border:none;color:rgba(255,255,255,0.35);font-family:'DM Sans',sans-serif;font-size:0.84rem;cursor:pointer;padding:8px;transition:color 0.2s;text-decoration:underline;text-underline-offset:2px}
+.btn-text:hover{color:rgba(255,255,255,0.6)}
+.f-note{font-size:0.75rem;color:rgba(255,255,255,0.2);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<nav>
+  <a href="terravo-homepage.html" class="nav-logo"><div class="logo-badge">T</div><span class="logo-text">Terravo</span></a>
+  <a href="terravo-pricing.html" style="font-size:0.84rem;color:rgba(255,255,255,0.4);text-decoration:none" onmouseover="this.style.color='rgba(255,255,255,0.8)'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">View plans</a>
+</nav>
+<div class="center">
+  <div class="error-ring fu1"><div class="error-inner">✕</div></div>
+  <div class="error-badge fu1">Payment failed</div>
+  <h1 class="f-title fu2">We couldn't process<br>your payment</h1>
+  <p class="f-sub fu2">Don't worry — nothing was charged. Here are the most common reasons this happens:</p>
+
+  <div class="reason-card fu3">
+    <div class="reason-title">Common causes</div>
+    <div class="reason-item reason-active">
+      <div class="reason-icon" style="background:rgba(239,68,68,0.1)">💳</div>
+      <div class="reason-text">
+        <div class="reason-name">Card declined</div>
+        <div class="reason-fix">Your bank may have blocked the transaction. Try a different card or contact your bank.</div>
+      </div>
+    </div>
+    <div class="reason-item">
+      <div class="reason-icon" style="background:rgba(255,255,255,0.05)">📅</div>
+      <div class="reason-text">
+        <div class="reason-name">Expired card</div>
+        <div class="reason-fix">Check that your card's expiry date is current and re-enter your details.</div>
+      </div>
+    </div>
+    <div class="reason-item">
+      <div class="reason-icon" style="background:rgba(255,255,255,0.05)">🔢</div>
+      <div class="reason-text">
+        <div class="reason-name">Incorrect billing details</div>
+        <div class="reason-fix">Make sure your card number, CVV, and postal code all match exactly.</div>
+      </div>
+    </div>
+    <div class="reason-item">
+      <div class="reason-icon" style="background:rgba(255,255,255,0.05)">💰</div>
+      <div class="reason-text">
+        <div class="reason-name">Insufficient funds</div>
+        <div class="reason-fix">Ensure your account has enough funds, or try a different payment method.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="f-btns fu4">
+    <a href="terravo-pricing.html" class="btn-lime">
+      Try again →
+    </a>
+    <a href="terravo-pricing.html" class="btn-ghost">
+      Choose a different plan
+    </a>
+    <button class="btn-text" onclick="window.location='terravo-dashboard.html'">Continue with free plan</button>
+  </div>
+  <p class="f-note fu5">Need help? Email us at support@terravo.io</p>
+</div>
+</body>
+</html>

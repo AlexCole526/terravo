@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terravo — Know What Your Property Is Worth Before You Buy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:    #0A0E1A;
+    --ink2:   #1C2340;
+    --lime:   #C8F53C;
+    --lime2:  #A8D820;
+    --slate:  #6B7A99;
+    --mist:   #F0F2F8;
+    --white:  #FFFFFF;
+    --card:   #F7F8FC;
+    --border: #E2E6F0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ─────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 68px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.5rem;
+    color: var(--ink); text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .nav-logo span {
+    display: inline-block;
+    background: var(--lime);
+    color: var(--ink);
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800;
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    color: var(--slate); transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    display: flex; gap: 12px; align-items: center;
+  }
+
+  .btn-ghost {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; font-weight: 500;
+    color: var(--ink); background: none; border: none;
+    cursor: pointer; padding: 8px 16px;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; font-weight: 500;
+    background: var(--ink); color: var(--white);
+    border: none; border-radius: 8px;
+    padding: 10px 22px; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--ink2); transform: translateY(-1px); }
+
+  .btn-lime {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 500;
+    background: var(--lime); color: var(--ink);
+    border: none; border-radius: 10px;
+    padding: 14px 32px; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-flex;
+    align-items: center; gap: 8px;
+  }
+  .btn-lime:hover { background: var(--lime2); transform: translateY(-2px); }
+
+  /* ── HERO ────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background: var(--ink);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 120px 5vw 80px;
+    position: relative; overflow: hidden;
+  }
+
+  /* Animated grid background */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(200,245,60,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,245,60,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+
+  @keyframes gridMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(60px); }
+  }
+
+  /* Lime glow blob */
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -200px; right: -100px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(200,245,60,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--lime);
+    background: rgba(200,245,60,0.1);
+    border: 1px solid rgba(200,245,60,0.25);
+    padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 2rem;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.7s 0.1s ease forwards;
+  }
+
+  .hero-headline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    color: var(--white);
+    max-width: 820px;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.7s 0.25s ease forwards;
+  }
+
+  .hero-headline em {
+    font-style: normal;
+    color: var(--lime);
+    position: relative;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem; font-weight: 300; line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    margin-top: 1.5rem;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.7s 0.4s ease forwards;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; align-items: center;
+    margin-top: 2.5rem;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.7s 0.55s ease forwards;
+  }
+
+  .hero-note {
+    font-size: 0.8rem; color: rgba(255,255,255,0.35);
+    margin-top: 1rem;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.7s 0.65s ease forwards;
+  }
+
+  .btn-outline-white {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 500;
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 10px;
+    padding: 14px 28px; cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+  }
+  .btn-outline-white:hover {
+    border-color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* Hero dashboard preview */
+  .hero-preview {
+    position: absolute; right: 4vw; bottom: -40px;
+    width: min(520px, 45vw);
+    background: #141829;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    z-index: 2;
+    opacity: 0; animation: fadeIn 0.9s 0.8s ease forwards;
+  }
+
+  .preview-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .preview-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .preview-address {
+    font-size: 0.8rem; color: rgba(255,255,255,0.5);
+    margin-left: auto;
+  }
+
+  .preview-scores {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .score-card {
+    background: #1C2340;
+    border-radius: 10px; padding: 14px 12px;
+    text-align: center;
+  }
+
+  .score-label {
+    font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.4); margin-bottom: 6px;
+  }
+
+  .score-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--lime);
+  }
+
+  .score-sub { font-size: 0.65rem; color: rgba(255,255,255,0.35); margin-top: 2px; }
+
+  .preview-rec {
+    background: rgba(200,245,60,0.08);
+    border: 1px solid rgba(200,245,60,0.2);
+    border-radius: 8px; padding: 12px 14px;
+    font-size: 0.78rem; color: var(--lime);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .preview-bar-row {
+    margin-top: 14px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+
+  .bar-item { display: flex; align-items: center; gap: 10px; }
+  .bar-label { font-size: 0.7rem; color: rgba(255,255,255,0.4); width: 80px; flex-shrink: 0; }
+  .bar-track {
+    flex: 1; height: 6px; background: rgba(255,255,255,0.07); border-radius: 3px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; border-radius: 3px;
+    animation: barGrow 1.2s 1.2s ease forwards;
+    transform-origin: left; transform: scaleX(0);
+  }
+  @keyframes barGrow { to { transform: scaleX(1); } }
+  .bar-pct { font-size: 0.7rem; color: rgba(255,255,255,0.5); width: 28px; text-align: right; }
+
+  /* ── LOGOS STRIP ─────────────────────────────────────── */
+  .logos-strip {
+    background: var(--mist);
+    padding: 24px 5vw;
+    display: flex; align-items: center; gap: 2rem;
+    overflow: hidden;
+  }
+  .logos-label {
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--slate); white-space: nowrap; flex-shrink: 0;
+  }
+  .logos-list {
+    display: flex; gap: 3rem; align-items: center;
+    flex-wrap: wrap;
+  }
+  .logo-item {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    color: #C0C8D8; letter-spacing: 0.05em;
+  }
+
+  /* ── HOW IT WORKS ────────────────────────────────────── */
+  section { padding: 100px 5vw; }
+
+  .section-eyebrow {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--lime2);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; line-height: 1.1;
+    color: var(--ink); max-width: 680px;
+  }
+
+  .section-sub {
+    font-size: 1.05rem; color: var(--slate); line-height: 1.7;
+    max-width: 520px; margin-top: 1rem;
+  }
+
+  /* Steps */
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    margin-top: 4rem; background: var(--border);
+    border-radius: 16px; overflow: hidden;
+  }
+
+  .step {
+    background: var(--white); padding: 40px 36px;
+    position: relative; transition: background 0.2s;
+  }
+  .step:hover { background: var(--card); }
+
+  .step-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 4rem; font-weight: 800;
+    color: var(--mist); line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .step-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--ink); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 1.2rem;
+  }
+
+  .step h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+
+  .step p { font-size: 0.95rem; color: var(--slate); line-height: 1.65; }
+
+  /* ── STRATEGIES ──────────────────────────────────────── */
+  .strategies-section { background: var(--ink); color: var(--white); }
+
+  .strategies-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    margin-top: 4rem;
+  }
+
+  .strategy-card {
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 36px 30px;
+    transition: border-color 0.25s, transform 0.25s;
+    position: relative; overflow: hidden;
+  }
+
+  .strategy-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+
+  .strategy-card.str::before { background: #3DD9C5; }
+  .strategy-card.ltr::before { background: #5B8BF5; }
+  .strategy-card.cap::before { background: var(--lime); }
+
+  .strategy-card:hover {
+    border-color: rgba(255,255,255,0.2);
+    transform: translateY(-4px);
+  }
+
+  .strategy-tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 4px; margin-bottom: 1.5rem;
+  }
+  .str .strategy-tag { background: rgba(61,217,197,0.1); color: #3DD9C5; }
+  .ltr .strategy-tag { background: rgba(91,139,245,0.1); color: #5B8BF5; }
+  .cap .strategy-tag { background: rgba(200,245,60,0.1); color: var(--lime); }
+
+  .strategy-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.35rem; font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .strategy-card p {
+    font-size: 0.9rem; color: rgba(255,255,255,0.5);
+    line-height: 1.7; margin-bottom: 1.5rem;
+  }
+
+  .strategy-metrics { display: flex; flex-direction: column; gap: 8px; }
+
+  .metric-row {
+    display: flex; justify-content: space-between;
+    align-items: center; font-size: 0.82rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 8px;
+  }
+
+  .metric-row:first-child { border-top: none; padding-top: 0; }
+
+  .metric-name { color: rgba(255,255,255,0.4); }
+  .metric-val { font-weight: 500; color: var(--white); }
+
+  /* ── SOCIAL PROOF ────────────────────────────────────── */
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    margin-top: 4rem;
+  }
+
+  .testimonial {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px 24px;
+  }
+
+  .stars { color: #F5A623; font-size: 0.85rem; margin-bottom: 1rem; }
+
+  .testimonial p {
+    font-size: 0.95rem; line-height: 1.7; color: var(--ink2);
+    margin-bottom: 1.2rem;
+  }
+
+  .testimonial-author {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem;
+  }
+
+  .author-name { font-size: 0.875rem; font-weight: 500; }
+  .author-role { font-size: 0.78rem; color: var(--slate); }
+
+  /* ── PRICING ─────────────────────────────────────────── */
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    margin-top: 4rem; max-width: 960px;
+  }
+
+  .plan {
+    border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 32px 28px; transition: transform 0.2s;
+  }
+
+  .plan:hover { transform: translateY(-3px); }
+
+  .plan.featured {
+    background: var(--ink); color: var(--white);
+    border-color: var(--ink);
+  }
+
+  .plan-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;
+  }
+
+  .plan-desc { font-size: 0.85rem; color: var(--slate); margin-bottom: 1.5rem; }
+  .plan.featured .plan-desc { color: rgba(255,255,255,0.5); }
+
+  .plan-price {
+    display: flex; align-items: baseline; gap: 4px; margin-bottom: 2rem;
+  }
+
+  .price-amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.8rem; font-weight: 800;
+  }
+
+  .price-period { font-size: 0.9rem; color: var(--slate); }
+  .plan.featured .price-period { color: rgba(255,255,255,0.5); }
+
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 2rem; }
+
+  .plan-features li {
+    font-size: 0.9rem; display: flex; align-items: flex-start; gap: 8px;
+    color: var(--ink2);
+  }
+  .plan.featured .plan-features li { color: rgba(255,255,255,0.8); }
+
+  .plan-features li::before {
+    content: '✓'; color: var(--lime2);
+    font-weight: 700; flex-shrink: 0; margin-top: 1px;
+  }
+
+  .plan-btn {
+    width: 100%; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500;
+    padding: 12px; border-radius: 8px; cursor: pointer;
+    transition: all 0.2s; border: 1.5px solid var(--border);
+    background: none; color: var(--ink);
+  }
+  .plan.featured .plan-btn {
+    background: var(--lime); color: var(--ink);
+    border-color: var(--lime);
+  }
+  .plan-btn:hover { background: var(--mist); }
+  .plan.featured .plan-btn:hover { background: var(--lime2); }
+
+  /* ── CTA ─────────────────────────────────────────────── */
+  .cta-section {
+    background: var(--ink); text-align: center;
+    padding: 120px 5vw;
+    position: relative; overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,245,60,0.1) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800; color: var(--white);
+    max-width: 700px; margin: 0 auto 1rem; line-height: 1.1;
+    position: relative; z-index: 1;
+  }
+
+  .cta-section h2 em {
+    font-style: normal; color: var(--lime);
+  }
+
+  .cta-section p {
+    font-size: 1.05rem; color: rgba(255,255,255,0.5);
+    margin-bottom: 2.5rem; position: relative; z-index: 1;
+  }
+
+  .cta-input-row {
+    display: flex; gap: 10px; justify-content: center;
+    position: relative; z-index: 1; max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .cta-input {
+    flex: 1; font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    padding: 14px 18px; border-radius: 10px;
+    border: 1.5px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.07); color: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .cta-input::placeholder { color: rgba(255,255,255,0.3); }
+  .cta-input:focus { border-color: var(--lime); }
+
+  /* ── FOOTER ──────────────────────────────────────────── */
+  footer {
+    background: #070A12; padding: 48px 5vw;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 20px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem; font-weight: 800; color: var(--white);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .footer-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.85rem; color: rgba(255,255,255,0.35);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+  .footer-copy {
+    font-size: 0.8rem; color: rgba(255,255,255,0.2);
+    width: 100%; text-align: center; margin-top: 12px;
+  }
+
+  /* ── ANIMATIONS ──────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ──────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero-preview { display: none; }
+    .steps, .strategies-grid, .testimonials-grid, .pricing-grid {
+      grid-template-columns: 1fr;
+    }
+    .nav-links { display: none; }
+  }
+
+/* ── COOKIE BANNER ─────────────────────────────────────────────── */
+.cookie-banner {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 16px 32px;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.25);
+}
+.cookie-banner.visible { transform: translateY(0); }
+.cookie-icon { font-size: 22px; flex-shrink: 0; }
+.cookie-text { flex: 1; min-width: 240px; }
+.cookie-title { font-size: 0.875rem; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+.cookie-desc {
+  font-size: 0.78rem; color: rgba(255,255,255,0.45); line-height: 1.5;
+}
+.cookie-desc a { color: rgba(255,255,255,0.6); text-underline-offset: 2px; }
+.cookie-desc a:hover { color: var(--white); }
+.cookie-btns { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+.cookie-btn {
+  font-family: "DM Sans", sans-serif; font-size: 0.82rem; font-weight: 500;
+  padding: 8px 16px; border-radius: 8px; cursor: pointer;
+  transition: all 0.18s; white-space: nowrap;
+}
+.cookie-btn.accept { background: var(--lime); color: var(--ink); border: none; }
+.cookie-btn.accept:hover { background: var(--lime2); }
+.cookie-btn.necessary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); }
+.cookie-btn.necessary:hover { background: rgba(255,255,255,0.14); color: var(--white); }
+.cookie-btn.decline { background: none; border: none; color: rgba(255,255,255,0.35); font-size: 0.78rem; padding: 8px 10px; }
+.cookie-btn.decline:hover { color: rgba(255,255,255,0.6); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="terravo-homepage.html" class="nav-logo">
+    <span>T</span> Terravo
+  </a>
+  <ul class="nav-links">
+    <li><a href="terravo-homepage.html#how">How it works</a></li>
+    <li><a href="terravo-homepage.html#strategies">Strategies</a></li>
+    <li><a href="terravo-pricing.html">Pricing</a></li>
+    <li><a href="terravo-dashboard.html">Dashboard</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="terravo-signin.html" class="btn-ghost">Sign in</a>
+    <a href="terravo-onboarding.html" class="btn-primary">Get started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Property investment intelligence</div>
+
+  <h1 class="hero-headline">
+    Stop guessing.<br>
+    Start investing <em>with data.</em>
+  </h1>
+
+  <p class="hero-sub">
+    Enter any address and instantly see whether it performs best as a short-term rental, long-term tenancy, or buy-and-hold. One platform. Three strategies. No spreadsheets.
+  </p>
+
+  <div class="hero-actions">
+    <a href="terravo-dashboard.html" class="btn-lime">
+      Analyse a property
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#how" class="btn-outline-white">See how it works</a>
+  </div>
+
+  <p class="hero-note">No credit card required · Free for 5 analyses</p>
+
+  <!-- Dashboard preview card -->
+  <div class="hero-preview">
+    <div class="preview-header">
+      <div class="preview-dot" style="background:#3DD9C5"></div>
+      <div class="preview-dot" style="background:#5B8BF5"></div>
+      <div class="preview-dot" style="background:var(--lime)"></div>
+      <span class="preview-address">123 Wellington St, Ottawa ON</span>
+    </div>
+
+    <div class="preview-scores">
+      <div class="score-card">
+        <div class="score-label">STR Score</div>
+        <div class="score-value">82</div>
+        <div class="score-sub">$3,840/mo est.</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">LTR Score</div>
+        <div class="score-value">74</div>
+        <div class="score-sub">$2,400/mo est.</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Growth Score</div>
+        <div class="score-value">67</div>
+        <div class="score-sub">+6.2% yr avg</div>
+      </div>
+    </div>
+
+    <div class="preview-rec">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      AI Recommendation: Optimise for STR — highest projected return
+    </div>
+
+    <div class="preview-bar-row">
+      <div class="bar-item">
+        <span class="bar-label">Occupancy</span>
+        <div class="bar-track"><div class="bar-fill" style="width:78%;background:#3DD9C5"></div></div>
+        <span class="bar-pct">78%</span>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">Vacancy risk</span>
+        <div class="bar-track"><div class="bar-fill" style="width:22%;background:#5B8BF5"></div></div>
+        <span class="bar-pct">22%</span>
+      </div>
+      <div class="bar-item">
+        <span class="bar-label">Growth index</span>
+        <div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--lime)"></div></div>
+        <span class="bar-pct">67%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS STRIP -->
+<div class="logos-strip">
+  <span class="logos-label">Trusted by investors across</span>
+  <div class="logos-list">
+    <span class="logo-item">OTTAWA</span>
+    <span class="logo-item">TORONTO</span>
+    <span class="logo-item">VANCOUVER</span>
+    <span class="logo-item">CALGARY</span>
+    <span class="logo-item">MONTREAL</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="reveal">
+    <p class="section-eyebrow">How it works</p>
+    <h2 class="section-title">From address to decision in under 10 seconds.</h2>
+    <p class="section-sub">No setup, no learning curve. Just paste an address and let Terravo do the analysis that used to take days.</p>
+  </div>
+
+  <div class="steps reveal">
+    <div class="step">
+      <div class="step-number">01</div>
+      <div class="step-icon">🔍</div>
+      <h3>Enter an address</h3>
+      <p>Type any residential property address in Canada. Terravo instantly pulls data from dozens of sources.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">02</div>
+      <div class="step-icon">⚡</div>
+      <h3>Get your scorecard</h3>
+      <p>See side-by-side scores for short-term rental, long-term tenancy, and capital growth potential.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">03</div>
+      <div class="step-icon">✦</div>
+      <h3>Act with confidence</h3>
+      <p>Our AI tells you which strategy wins for this specific property — with the numbers to back it up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STRATEGIES -->
+<section class="strategies-section" id="strategies">
+  <div class="reveal">
+    <p class="section-eyebrow" style="color:rgba(200,245,60,0.7)">Three strategies. One platform.</p>
+    <h2 class="section-title" style="color:var(--white)">Every way to make money from a property, analysed instantly.</h2>
+  </div>
+
+  <div class="strategies-grid">
+    <div class="strategy-card str reveal">
+      <span class="strategy-tag">Short-Term Rental</span>
+      <h3>Airbnb & Vacation Rental</h3>
+      <p>Find out if a property has the demand, location, and characteristics to generate premium nightly income.</p>
+      <div class="strategy-metrics">
+        <div class="metric-row">
+          <span class="metric-name">Projected occupancy</span>
+          <span class="metric-val">68–82%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Nightly rate estimate</span>
+          <span class="metric-val">$160–$220</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Competitor density</span>
+          <span class="metric-val">Medium</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Seasonality index</span>
+          <span class="metric-val">High summer</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="strategy-card ltr reveal">
+      <span class="strategy-tag">Long-Term Rental</span>
+      <h3>Tenants & Stable Income</h3>
+      <p>Calculate true net yield after vacancy, maintenance, and management costs — not just the headline gross.</p>
+      <div class="strategy-metrics">
+        <div class="metric-row">
+          <span class="metric-name">Gross yield</span>
+          <span class="metric-val">5.4%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Net yield</span>
+          <span class="metric-val">3.8%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Vacancy risk</span>
+          <span class="metric-val">Low</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Rental demand score</span>
+          <span class="metric-val">74 / 100</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="strategy-card cap reveal">
+      <span class="strategy-tag">Capital Growth</span>
+      <h3>Buy, Hold & Appreciate</h3>
+      <p>Model the long-term appreciation potential using suburb momentum, infrastructure, and price history.</p>
+      <div class="strategy-metrics">
+        <div class="metric-row">
+          <span class="metric-name">5-yr price trend</span>
+          <span class="metric-val">+38.4%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Suburb momentum</span>
+          <span class="metric-val">Strong</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Infrastructure score</span>
+          <span class="metric-val">8.1 / 10</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-name">Avg annual growth</span>
+          <span class="metric-val">6.8%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="reveal">
+    <p class="section-eyebrow">Early users</p>
+    <h2 class="section-title">Investors who stopped guessing.</h2>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial reveal">
+      <div class="stars">★★★★★</div>
+      <p>"I used to spend a weekend building spreadsheets before making an offer. Terravo replaced all of that in about 30 seconds. The STR analysis alone is worth it."</p>
+      <div class="testimonial-author">
+        <div class="avatar" style="background:#E8F4FF;color:#1D6FA4">MK</div>
+        <div>
+          <div class="author-name">Michael K.</div>
+          <div class="author-role">Property investor · Ottawa</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial reveal">
+      <div class="stars">★★★★★</div>
+      <p>"As a buyer's agent I use Terravo with every client now. Being able to show them three strategies side-by-side before they commit has completely changed how I present deals."</p>
+      <div class="testimonial-author">
+        <div class="avatar" style="background:#F0F8EC;color:#2E7D32">SR</div>
+        <div>
+          <div class="author-name">Sarah R.</div>
+          <div class="author-role">Buyer's agent · Toronto</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial reveal">
+      <div class="stars">★★★★★</div>
+      <p>"I'm a first-time investor and honestly had no idea what I was doing before this. Terravo explained everything clearly and flagged that the property I was about to buy was a terrible STR market."</p>
+      <div class="testimonial-author">
+        <div class="avatar" style="background:#FFF3E0;color:#E65100">JP</div>
+        <div>
+          <div class="author-name">James P.</div>
+          <div class="author-role">First-time investor · Calgary</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:var(--mist)">
+  <div class="reveal">
+    <p class="section-eyebrow">Pricing</p>
+    <h2 class="section-title">Simple pricing. Cancel anytime.</h2>
+    <p class="section-sub">Start free, upgrade when you're ready. Every plan comes with our full three-strategy analysis.</p>
+  </div>
+
+  <div class="pricing-grid reveal">
+    <div class="plan">
+      <div class="plan-name">Starter</div>
+      <div class="plan-desc">For curious investors just getting started.</div>
+      <div class="plan-price">
+        <span class="price-amount">$29</span>
+        <span class="price-period">/month</span>
+      </div>
+      <ul class="plan-features">
+        <li>10 property analyses/month</li>
+        <li>Full three-strategy scorecard</li>
+        <li>AI recommendation</li>
+        <li>Basic PDF report</li>
+      </ul>
+      <a href="terravo-onboarding.html" class="plan-btn" style="display:block;text-align:center;text-decoration:none">Get started</a>
+    </div>
+
+    <div class="plan featured">
+      <div class="plan-name">Pro</div>
+      <div class="plan-desc">For active investors doing serious research.</div>
+      <div class="plan-price">
+        <span class="price-amount" style="color:var(--lime)">$79</span>
+        <span class="price-period">/month</span>
+      </div>
+      <ul class="plan-features">
+        <li>Unlimited analyses</li>
+        <li>Portfolio tracker</li>
+        <li>Shareable PDF reports</li>
+        <li>Email alerts on watched properties</li>
+        <li>Historical trend data</li>
+      </ul>
+      <a href="terravo-onboarding.html" class="plan-btn" style="display:block;text-align:center;text-decoration:none">Start free trial</a>
+    </div>
+
+    <div class="plan">
+      <div class="plan-name">Agency</div>
+      <div class="plan-desc">For buyer's agents and investment advisors.</div>
+      <div class="plan-price">
+        <span class="price-amount">$249</span>
+        <span class="price-period">/month</span>
+      </div>
+      <ul class="plan-features">
+        <li>Everything in Pro</li>
+        <li>Multi-user seats (up to 10)</li>
+        <li>White-label PDF reports</li>
+        <li>API access</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="terravo-onboarding.html" class="plan-btn" style="display:block;text-align:center;text-decoration:none">Contact us</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Your next property is either<br><em>a great investment or a lesson.</em></h2>
+  <p>Find out which before you buy.</p>
+  <div class="cta-input-row">
+    <input class="cta-input" type="email" placeholder="Enter your email to get early access">
+    <a href="terravo-onboarding.html" class="btn-lime">Get started free</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <span style="display:inline-flex;background:var(--lime);color:var(--ink);width:24px;height:24px;border-radius:5px;align-items:center;justify-content:center;font-size:12px;font-weight:800">T</span>
+    Terravo
+  </div>
+  <ul class="footer-links">
+    <li><a href="terravo-homepage.html">Product</a></li>
+    <li><a href="terravo-pricing.html">Pricing</a></li>
+    <li><a href="terravo-dashboard.html">Dashboard</a></li>
+    <li><a href="terravo-homepage.html#about">About</a></li>
+    <li><a href="terravo-privacy.html">Privacy</a></li>
+    <li><a href="terravo-terms.html">Terms</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Terravo Technologies Inc. All rights reserved.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+<!-- Cookie Banner -->
+<div class="cookie-banner" id="cookieBanner">
+  <span class="cookie-icon">🍪</span>
+  <div class="cookie-text">
+    <div class="cookie-title">We use cookies</div>
+    <div class="cookie-desc">We use essential cookies to keep you signed in, and optional analytics cookies to improve the product. See our <a href="terravo-privacy.html">Privacy Policy</a> for details.</div>
+  </div>
+  <div class="cookie-btns">
+    <button class="cookie-btn accept" onclick="setCookieConsent('all')">Accept all</button>
+    <button class="cookie-btn necessary" onclick="setCookieConsent('necessary')">Necessary only</button>
+    <button class="cookie-btn decline" onclick="setCookieConsent('decline')">Decline</button>
+  </div>
+</div>
+<script>
+(function(){
+  if(!localStorage.getItem('tv_cookie_consent')){
+    setTimeout(()=>{
+      const b=document.getElementById('cookieBanner');
+      if(b) b.classList.add('visible');
+    },1200);
+  }
+})();
+function setCookieConsent(val){
+  localStorage.setItem('tv_cookie_consent', val);
+  const b=document.getElementById('cookieBanner');
+  if(b){ b.style.transition='transform 0.3s ease'; b.style.transform='translateY(100%)'; }
+}
+</script>
+
+</body>
+</html>

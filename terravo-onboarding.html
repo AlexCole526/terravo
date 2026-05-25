@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terravo — Create your account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:    #0A0E1A;
+  --ink2:   #1C2340;
+  --ink3:   #2E3660;
+  --lime:   #C8F53C;
+  --lime2:  #A8D820;
+  --teal:   #3DD9C5;
+  --blue:   #5B8BF5;
+  --slate:  #6B7A99;
+  --mist:   #F0F2F8;
+  --white:  #FFFFFF;
+  --border: #E2E6F0;
+  --red:    #EF4444;
+  --str-c:  #3DD9C5;
+  --ltr-c:  #5B8BF5;
+  --cap-c:  #C8F53C;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--mist);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── LAYOUT ────────────────────────────────── */
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+}
+
+/* ── LEFT PANEL ────────────────────────────── */
+.left-panel {
+  background: var(--ink);
+  display: flex; flex-direction: column;
+  padding: 40px;
+  position: relative; overflow: hidden;
+  min-height: 100vh;
+}
+
+.left-panel::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(200,245,60,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,245,60,0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+}
+
+.left-glow {
+  position: absolute; top: -100px; right: -80px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(200,245,60,0.1) 0%, transparent 55%);
+  pointer-events: none;
+}
+.left-glow2 {
+  position: absolute; bottom: -80px; left: -60px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(61,217,197,0.07) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.lp-inner { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; }
+
+/* Logo */
+.lp-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; margin-bottom: 56px;
+}
+.logo-badge {
+  width: 30px; height: 30px; border-radius: 7px;
+  background: var(--lime); color: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800;
+}
+.lp-logo-text {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 1.35rem; color: var(--white);
+}
+
+/* Step progress */
+.step-progress { margin-bottom: 48px; }
+.step-line-wrap { display: flex; flex-direction: column; gap: 0; }
+.step-row {
+  display: flex; align-items: flex-start; gap: 16px;
+  position: relative; padding-bottom: 32px;
+}
+.step-row:last-child { padding-bottom: 0; }
+.step-col { display: flex; flex-direction: column; align-items: center; }
+.step-circle {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+  transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  position: relative; z-index: 1;
+}
+.step-circle.done {
+  background: var(--lime); color: var(--ink);
+}
+.step-circle.active {
+  background: rgba(200,245,60,0.15);
+  color: var(--lime);
+  border: 2px solid var(--lime);
+  box-shadow: 0 0 0 4px rgba(200,245,60,0.08);
+}
+.step-circle.future {
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.25);
+  border: 2px solid rgba(255,255,255,0.1);
+}
+.step-connector {
+  width: 2px; flex: 1; margin: 4px 0;
+  background: rgba(255,255,255,0.08);
+  min-height: 24px;
+  transition: background 0.4s;
+}
+.step-connector.done { background: rgba(200,245,60,0.4); }
+
+.step-info { padding-top: 4px; flex: 1; }
+.step-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem; font-weight: 700;
+  transition: color 0.3s;
+}
+.step-title.active { color: var(--white); }
+.step-title.done { color: rgba(255,255,255,0.6); }
+.step-title.future { color: rgba(255,255,255,0.25); }
+.step-desc {
+  font-size: 0.75rem; margin-top: 2px;
+  transition: color 0.3s;
+}
+.step-desc.active { color: rgba(255,255,255,0.45); }
+.step-desc.done { color: rgba(255,255,255,0.3); }
+.step-desc.future { color: rgba(255,255,255,0.15); }
+
+/* Testimonial */
+.lp-quote {
+  margin-top: auto;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; padding: 22px;
+}
+.lp-stars { color: var(--lime); font-size: 0.85rem; margin-bottom: 10px; }
+.lp-quote-text {
+  font-size: 0.875rem; color: rgba(255,255,255,0.6);
+  line-height: 1.65; margin-bottom: 14px; font-style: italic;
+}
+.lp-author { display: flex; align-items: center; gap: 10px; }
+.lp-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+}
+.lp-author-name { font-size: 0.82rem; font-weight: 600; color: rgba(255,255,255,0.75); }
+.lp-author-role { font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 1px; }
+
+/* ── RIGHT PANEL ───────────────────────────── */
+.right-panel {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 60px 40px;
+  background: var(--mist);
+  position: relative;
+}
+
+.step-panel {
+  width: 100%; max-width: 500px;
+  display: none;
+}
+.step-panel.active { display: block; }
+
+/* ── FORM STYLES ───────────────────────────── */
+.form-header { margin-bottom: 36px; }
+.form-eyebrow {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--slate); margin-bottom: 8px;
+}
+.form-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.75rem; font-weight: 800; color: var(--ink);
+  line-height: 1.15; margin-bottom: 8px;
+}
+.form-title em { color: var(--lime2); font-style: normal; }
+.form-sub { font-size: 0.9rem; color: var(--slate); line-height: 1.5; }
+
+/* Input group */
+.form-group { margin-bottom: 18px; }
+.form-group-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.field-label {
+  font-size: 0.8rem; font-weight: 500; color: var(--ink);
+  display: block; margin-bottom: 7px;
+}
+.field-label span { color: var(--red); margin-left: 2px; }
+
+.field-wrap { position: relative; }
+.field-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--slate); pointer-events: none;
+}
+.field-input {
+  width: 100%; background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px 12px 40px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; color: var(--ink);
+  outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+}
+.field-input.no-icon { padding-left: 14px; }
+.field-input::placeholder { color: #BCC4D8; }
+.field-input:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(10,14,26,0.07);
+}
+.field-input.error {
+  border-color: var(--red);
+}
+.field-input.error:focus {
+  box-shadow: 0 0 0 3px rgba(239,68,68,0.1);
+}
+.field-error {
+  font-size: 0.73rem; color: var(--red); margin-top: 5px;
+  display: none;
+}
+.field-error.show { display: block; }
+
+/* Password strength */
+.pw-strength { margin-top: 8px; }
+.pw-bars { display: flex; gap: 4px; margin-bottom: 4px; }
+.pw-bar {
+  flex: 1; height: 3px; border-radius: 2px;
+  background: var(--border); transition: background 0.3s;
+}
+.pw-bar.weak   { background: var(--red); }
+.pw-bar.medium { background: #F59E0B; }
+.pw-bar.strong { background: #22C55E; }
+.pw-label { font-size: 0.72rem; color: var(--slate); }
+
+/* Checkbox */
+.check-label {
+  display: flex; align-items: flex-start; gap: 10px;
+  cursor: pointer; font-size: 0.84rem; color: var(--slate);
+  line-height: 1.5; margin-bottom: 18px;
+}
+.check-label input[type="checkbox"] {
+  width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0;
+  margin-top: 2px; accent-color: var(--ink); cursor: pointer;
+}
+.check-label a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
+/* OAuth divider */
+.oauth-divider {
+  display: flex; align-items: center; gap: 14px;
+  margin: 22px 0;
+}
+.oauth-line { flex: 1; height: 1px; background: var(--border); }
+.oauth-text { font-size: 0.78rem; color: var(--slate); white-space: nowrap; }
+
+.oauth-btns { display: flex; gap: 10px; margin-bottom: 22px; }
+.oauth-btn {
+  flex: 1; background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 11px 14px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.84rem; font-weight: 500;
+  color: var(--ink); cursor: pointer; transition: all 0.2s;
+}
+.oauth-btn:hover { border-color: var(--ink); background: #FAFBFF; }
+.oauth-btn svg { flex-shrink: 0; }
+
+/* Submit button */
+.submit-btn {
+  width: 100%; background: var(--ink); color: var(--white);
+  border: none; border-radius: 10px;
+  padding: 14px 22px;
+  font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-bottom: 18px;
+}
+.submit-btn:hover { background: var(--ink2); transform: translateY(-1px); }
+.submit-btn:active { transform: translateY(0); }
+.submit-btn.loading { pointer-events: none; opacity: 0.7; }
+.submit-btn.lime-btn { background: var(--lime); color: var(--ink); }
+.submit-btn.lime-btn:hover { background: var(--lime2); }
+
+.form-footer-link {
+  text-align: center; font-size: 0.84rem; color: var(--slate);
+}
+.form-footer-link a {
+  color: var(--ink); font-weight: 500; text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ── PLAN SELECTOR (STEP 2) ─────────────────── */
+.plan-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+
+.plan-option {
+  background: var(--white); border: 2px solid var(--border);
+  border-radius: 14px; padding: 18px 20px;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: flex-start; gap: 16px;
+  position: relative; overflow: hidden;
+}
+.plan-option:hover { border-color: #C0C8DC; }
+.plan-option.selected { border-color: var(--ink); }
+.plan-option.selected.popular { border-color: var(--lime2); }
+
+.plan-radio {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px; transition: all 0.2s;
+}
+.plan-option.selected .plan-radio { border-color: var(--ink); }
+.plan-option.selected.popular .plan-radio { border-color: var(--lime2); }
+.plan-radio-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--ink); transform: scale(0);
+  transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+.plan-option.selected.popular .plan-radio-dot { background: var(--lime2); }
+.plan-option.selected .plan-radio-dot { transform: scale(1); }
+
+.plan-body { flex: 1; }
+.plan-top { display: flex; align-items: center; gap: 10px; margin-bottom: 3px; flex-wrap: wrap; }
+.plan-name-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem; font-weight: 700; color: var(--ink);
+}
+.plan-badge {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
+}
+.plan-badge.popular { background: rgba(200,245,60,0.2); color: #5A7A00; }
+.plan-badge.free { background: #EEF2FF; color: #3730A3; }
+.plan-desc-text { font-size: 0.8rem; color: var(--slate); margin-bottom: 8px; }
+.plan-features-mini { display: flex; flex-wrap: wrap; gap: 6px; }
+.plan-feat {
+  font-size: 0.72rem; color: var(--slate);
+  background: var(--mist); border-radius: 4px; padding: 2px 8px;
+  display: flex; align-items: center; gap: 4px;
+}
+.plan-feat::before { content: '✓'; color: #22C55E; font-weight: 700; }
+
+.plan-price-block { text-align: right; flex-shrink: 0; }
+.plan-amount {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem; font-weight: 800; color: var(--ink);
+  line-height: 1;
+}
+.plan-option.popular .plan-amount { color: var(--lime2); }
+.plan-period { font-size: 0.72rem; color: var(--slate); }
+.plan-trial { font-size: 0.7rem; color: #16A34A; font-weight: 500; margin-top: 3px; }
+
+.plan-popular-bg {
+  position: absolute; top: 0; right: 0;
+  width: 100px; height: 100px;
+  background: radial-gradient(circle at top right, rgba(200,245,60,0.07) 0%, transparent 70%);
+}
+
+.billing-toggle {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin-bottom: 20px;
+}
+.billing-label { font-size: 0.84rem; color: var(--slate); }
+.billing-label.active { color: var(--ink); font-weight: 500; }
+.toggle-track {
+  width: 40px; height: 22px; background: var(--border);
+  border-radius: 11px; cursor: pointer; position: relative;
+  transition: background 0.2s;
+}
+.toggle-track.on { background: var(--ink); }
+.toggle-thumb {
+  position: absolute; top: 3px; left: 3px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--white); transition: transform 0.2s;
+}
+.toggle-track.on .toggle-thumb { transform: translateX(18px); }
+.billing-save {
+  background: rgba(200,245,60,0.15); color: #5A7A00;
+  font-size: 0.7rem; font-weight: 600; padding: 2px 8px;
+  border-radius: 20px;
+}
+
+/* ── STEP 3: FIRST ANALYSIS ─────────────────── */
+.welcome-banner {
+  background: var(--ink); border-radius: 16px;
+  padding: 28px; margin-bottom: 28px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.welcome-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(200,245,60,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,245,60,0.04) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+.welcome-banner::after {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(200,245,60,0.1) 0%, transparent 60%);
+}
+.welcome-emoji {
+  font-size: 42px; margin-bottom: 10px; position: relative; z-index: 1;
+}
+.welcome-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem; font-weight: 800;
+  color: var(--white); margin-bottom: 6px;
+  position: relative; z-index: 1;
+}
+.welcome-sub {
+  font-size: 0.875rem; color: rgba(255,255,255,0.5);
+  line-height: 1.5; position: relative; z-index: 1;
+}
+
+.first-analysis-label {
+  font-size: 0.8rem; font-weight: 500; color: var(--ink); margin-bottom: 8px;
+}
+.analysis-input-row {
+  display: flex; gap: 10px; margin-bottom: 14px;
+}
+.analysis-input {
+  flex: 1; background: var(--white);
+  border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 13px 16px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--ink);
+  outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.analysis-input::placeholder { color: #BCC4D8; }
+.analysis-input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(10,14,26,0.07); }
+
+.quick-picks { margin-bottom: 28px; }
+.quick-picks-label {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--slate); margin-bottom: 10px;
+}
+.quick-pick-list { display: flex; flex-direction: column; gap: 8px; }
+.quick-pick {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer; transition: all 0.2s;
+}
+.quick-pick:hover { border-color: var(--ink); background: #FAFBFF; }
+.quick-pick-icon {
+  width: 32px; height: 32px; border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.qp-addr { font-size: 0.84rem; font-weight: 500; color: var(--ink2); }
+.qp-meta { font-size: 0.73rem; color: var(--slate); margin-top: 1px; }
+.qp-scores { margin-left: auto; display: flex; gap: 5px; }
+.qp-score {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
+  border-radius: 5px;
+}
+.qp-score.str { background: rgba(61,217,197,0.12); color: #0D9488; }
+.qp-score.ltr { background: rgba(91,139,245,0.12); color: #3B5FC0; }
+.qp-score.cap { background: rgba(200,245,60,0.15); color: #5A7A00; }
+.qp-arrow { color: var(--slate); flex-shrink: 0; }
+
+.skip-link {
+  text-align: center; font-size: 0.84rem; color: var(--slate);
+  display: block; cursor: pointer; transition: color 0.2s;
+}
+.skip-link:hover { color: var(--ink); }
+
+/* ── BACK BUTTON ────────────────────────────── */
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.82rem; color: var(--slate); cursor: pointer;
+  background: none; border: none;
+  transition: color 0.2s; margin-bottom: 28px;
+  padding: 0;
+}
+.back-btn:hover { color: var(--ink); }
+
+/* ── LOADING OVERLAY ────────────────────────── */
+.loading-overlay {
+  position: fixed; inset: 0; background: rgba(10,14,26,0.85);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.loading-overlay.show { opacity: 1; pointer-events: all; }
+.loading-box {
+  background: var(--white); border-radius: 20px;
+  padding: 40px 48px; text-align: center; max-width: 380px;
+  animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes popIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+.loading-spinner {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 3px solid var(--border);
+  border-top-color: var(--ink);
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto 18px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 6px;
+}
+.loading-sub { font-size: 0.84rem; color: var(--slate); line-height: 1.5; }
+.loading-dots {
+  display: flex; gap: 10px; justify-content: center; margin-top: 20px;
+}
+.loading-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--border);
+  animation: dotPulse 1.4s infinite ease-in-out;
+}
+.loading-dot:nth-child(2) { animation-delay: 0.2s; }
+.loading-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotPulse {
+  0%,80%,100% { background: var(--border); }
+  40% { background: var(--ink); }
+}
+
+/* ── ANIMATIONS ─────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.step-panel.active { animation: fadeUp 0.38s ease both; }
+
+/* ── RESPONSIVE ─────────────────────────────── */
+@media (max-width: 860px) {
+  .page { grid-template-columns: 1fr; }
+  .left-panel { min-height: auto; padding: 28px 28px 20px; }
+  .step-progress { display: none; }
+  .lp-quote { display: none; }
+  .right-panel { padding: 32px 24px 48px; }
+}
+
+/* ── COOKIE BANNER ─────────────────────────────────────────────── */
+.cookie-banner {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 16px 32px;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.25);
+}
+.cookie-banner.visible { transform: translateY(0); }
+.cookie-icon { font-size: 22px; flex-shrink: 0; }
+.cookie-text { flex: 1; min-width: 240px; }
+.cookie-title { font-size: 0.875rem; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+.cookie-desc {
+  font-size: 0.78rem; color: rgba(255,255,255,0.45); line-height: 1.5;
+}
+.cookie-desc a { color: rgba(255,255,255,0.6); text-underline-offset: 2px; }
+.cookie-desc a:hover { color: var(--white); }
+.cookie-btns { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+.cookie-btn {
+  font-family: "DM Sans", sans-serif; font-size: 0.82rem; font-weight: 500;
+  padding: 8px 16px; border-radius: 8px; cursor: pointer;
+  transition: all 0.18s; white-space: nowrap;
+}
+.cookie-btn.accept { background: var(--lime); color: var(--ink); border: none; }
+.cookie-btn.accept:hover { background: var(--lime2); }
+.cookie-btn.necessary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); }
+.cookie-btn.necessary:hover { background: rgba(255,255,255,0.14); color: var(--white); }
+.cookie-btn.decline { background: none; border: none; color: rgba(255,255,255,0.35); font-size: 0.78rem; padding: 8px 10px; }
+.cookie-btn.decline:hover { color: rgba(255,255,255,0.6); }
+
+</style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-box">
+    <div class="loading-spinner"></div>
+    <div class="loading-title" id="loadingTitle">Creating your account…</div>
+    <div class="loading-sub" id="loadingSub">Setting up your workspace. This only takes a moment.</div>
+    <div class="loading-dots">
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- LEFT PANEL -->
+  <aside class="left-panel">
+    <div class="left-glow"></div>
+    <div class="left-glow2"></div>
+    <div class="lp-inner">
+
+      <!-- Logo -->
+      <a href="terravo-homepage.html" class="lp-logo">
+        <div class="logo-badge">T</div>
+        <span class="lp-logo-text">Terravo</span>
+      </a>
+
+      <!-- Step progress -->
+      <div class="step-progress">
+        <div class="step-line-wrap" id="stepLineWrap">
+          <!-- Steps injected by JS -->
+        </div>
+      </div>
+
+      <!-- Testimonial -->
+      <div class="lp-quote">
+        <div class="lp-stars">★★★★★</div>
+        <p class="lp-quote-text">"I used to spend a weekend building spreadsheets before making an offer. Terravo replaced all of that in about 30 seconds. The STR analysis alone is worth it."</p>
+        <div class="lp-author">
+          <div class="lp-avatar" style="background:#E8F4FF;color:#1D6FA4">MK</div>
+          <div>
+            <div class="lp-author-name">Michael K.</div>
+            <div class="lp-author-role">Property investor · Ottawa</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+    <!-- ── STEP 1: CREATE ACCOUNT ── -->
+    <div class="step-panel active" id="panel-1">
+      <div class="form-header">
+        <div class="form-eyebrow">Step 1 of 3</div>
+        <h1 class="form-title">Create your<br><em>free account</em></h1>
+        <p class="form-sub">Start analysing properties in under a minute. No credit card required.</p>
+      </div>
+
+      <!-- OAuth -->
+      <div class="oauth-btns">
+        <button class="oauth-btn" onclick="simulateOAuth('Google')">
+          <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Continue with Google
+        </button>
+        <button class="oauth-btn" onclick="simulateOAuth('Apple')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          Continue with Apple
+        </button>
+      </div>
+
+      <div class="oauth-divider">
+        <div class="oauth-line"></div>
+        <span class="oauth-text">or sign up with email</span>
+        <div class="oauth-line"></div>
+      </div>
+
+      <div class="form-group-row">
+        <div>
+          <label class="field-label">First name <span>*</span></label>
+          <div class="field-wrap">
+            <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+            <input class="field-input" type="text" placeholder="John" id="firstName">
+          </div>
+          <div class="field-error" id="firstNameError">Please enter your first name.</div>
+        </div>
+        <div>
+          <label class="field-label">Last name <span>*</span></label>
+          <div class="field-wrap">
+            <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+            <input class="field-input" type="text" placeholder="Doe" id="lastName">
+          </div>
+          <div class="field-error" id="lastNameError">Please enter your last name.</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">Email address <span>*</span></label>
+        <div class="field-wrap">
+          <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <input class="field-input" type="email" placeholder="john@example.com" id="email">
+        </div>
+        <div class="field-error" id="emailError">Please enter a valid email address.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">Password <span>*</span></label>
+        <div class="field-wrap">
+          <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input class="field-input" type="password" placeholder="At least 8 characters" id="password" oninput="checkPwStrength(this.value)">
+        </div>
+        <div class="pw-strength" id="pwStrength" style="display:none">
+          <div class="pw-bars">
+            <div class="pw-bar" id="pb1"></div>
+            <div class="pw-bar" id="pb2"></div>
+            <div class="pw-bar" id="pb3"></div>
+            <div class="pw-bar" id="pb4"></div>
+          </div>
+          <div class="pw-label" id="pwLabel">Weak</div>
+        </div>
+        <div class="field-error" id="passwordError">Password must be at least 8 characters.</div>
+      </div>
+
+      <label class="check-label">
+        <input type="checkbox" id="termsCheck">
+        I agree to Terravo's <a href="terravo-terms.html" target="_blank">Terms of Service</a> and <a href="terravo-privacy.html" target="_blank">Privacy Policy</a>
+      </label>
+      <div class="field-error" id="termsError" style="margin-top:-10px;margin-bottom:14px">You must agree to the terms to continue.</div>
+
+      <button class="submit-btn" onclick="validateStep1()">
+        Create account
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+
+      <p class="form-footer-link">Already have an account? <a href="terravo-signin.html">Sign in →</a></p>
+    </div>
+
+    <!-- ── STEP 2: CHOOSE PLAN ── -->
+    <div class="step-panel" id="panel-2">
+      <button class="back-btn" onclick="goToStep(1)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        Back
+      </button>
+
+      <div class="form-header">
+        <div class="form-eyebrow">Step 2 of 3</div>
+        <h2 class="form-title">Choose your <em>plan</em></h2>
+        <p class="form-sub">All plans include the full three-strategy analysis. Upgrade or cancel anytime.</p>
+      </div>
+
+      <!-- Billing toggle -->
+      <div class="billing-toggle">
+        <span class="billing-label active" id="monthlyLabel">Monthly</span>
+        <div class="toggle-track" id="billingToggle" onclick="toggleBilling()">
+          <div class="toggle-thumb"></div>
+        </div>
+        <span class="billing-label" id="annualLabel">Annual</span>
+        <span class="billing-save">Save 20%</span>
+      </div>
+
+      <div class="plan-grid" id="planGrid">
+        <!-- rendered by JS -->
+      </div>
+
+      <button class="submit-btn lime-btn" onclick="validateStep2()">
+        Continue with <span id="selectedPlanName">Pro</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+      <p class="form-footer-link">No credit card required for Starter. <a href="terravo-pricing.html">Compare all features →</a></p>
+    </div>
+
+    <!-- ── STEP 3: FIRST ANALYSIS ── -->
+    <div class="step-panel" id="panel-3">
+      <div class="welcome-banner">
+        <div class="welcome-emoji">🎉</div>
+        <div class="welcome-title">You're all set, <span id="welcomeName">John</span>!</div>
+        <div class="welcome-sub">Your Terravo account is ready. Run your first property analysis to see the magic.</div>
+      </div>
+
+      <label class="first-analysis-label">Enter a property address to analyse</label>
+      <div class="analysis-input-row">
+        <input class="analysis-input" type="text" placeholder="123 Main St, Ottawa ON…" id="firstAnalysisInput">
+        <button class="submit-btn" style="width:auto;margin:0;padding:13px 20px;white-space:nowrap" onclick="runFirstAnalysis()">
+          Analyse →
+        </button>
+      </div>
+
+      <div class="quick-picks">
+        <div class="quick-picks-label">Or try a sample property</div>
+        <div class="quick-pick-list">
+          <div class="quick-pick" onclick="window.location='terravo-report.html'">
+            <div class="quick-pick-icon" style="background:#F0FFF4">🏡</div>
+            <div>
+              <div class="qp-addr">124 Glebe Ave, Ottawa ON</div>
+              <div class="qp-meta">4 bed · Semi-detached · $784,900</div>
+            </div>
+            <div class="qp-scores">
+              <span class="qp-score str">STR 78</span>
+              <span class="qp-score cap">CAP 70</span>
+            </div>
+            <svg class="qp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+          <div class="quick-pick" onclick="window.location='terravo-dashboard.html'">
+            <div class="quick-pick-icon" style="background:#E8FFF8">🏠</div>
+            <div>
+              <div class="qp-addr">123 Wellington St, Ottawa ON</div>
+              <div class="qp-meta">3 bed · Detached · $649,000</div>
+            </div>
+            <div class="qp-scores">
+              <span class="qp-score str">STR 82</span>
+              <span class="qp-score ltr">LTR 74</span>
+            </div>
+            <svg class="qp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+          <div class="quick-pick" onclick="window.location='terravo-dashboard.html'">
+            <div class="quick-pick-icon" style="background:#EEF2FF">🏢</div>
+            <div>
+              <div class="qp-addr">456 King St W, Toronto ON</div>
+              <div class="qp-meta">2 bed · Condo · $1,240,000</div>
+            </div>
+            <div class="qp-scores">
+              <span class="qp-score cap">CAP 80</span>
+              <span class="qp-score ltr">LTR 68</span>
+            </div>
+            <svg class="qp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <span class="skip-link" onclick="window.location='terravo-dashboard.html'">
+        Skip for now — go to my dashboard →
+      </span>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── STATE ─────────────────────────────────────────
+let currentStep = 1;
+let selectedPlan = 'pro';
+let billingAnnual = false;
+
+const steps = [
+  { n: 1, title: 'Create account',    desc: 'Your name, email & password' },
+  { n: 2, title: 'Choose a plan',     desc: 'Starter, Pro, or Agency' },
+  { n: 3, title: 'First analysis',    desc: 'Run any property address' },
+];
+
+const plans = [
+  {
+    id: 'starter',
+    name: 'Starter',
+    badge: null,
+    desc: 'For curious investors just getting started.',
+    monthly: 29, annual: 23,
+    trial: null,
+    popular: false,
+    features: ['10 analyses/month', '3-strategy scorecard', 'AI recommendation', 'Basic PDF report']
+  },
+  {
+    id: 'pro',
+    name: 'Pro',
+    badge: 'Most popular',
+    desc: 'For active investors doing serious research.',
+    monthly: 79, annual: 63,
+    trial: '14-day free trial',
+    popular: true,
+    features: ['Unlimited analyses', 'Portfolio tracker', 'Shareable PDF reports', 'Email alerts', 'Historical data']
+  },
+  {
+    id: 'agency',
+    name: 'Agency',
+    badge: null,
+    desc: 'For buyer\'s agents and advisors.',
+    monthly: 249, annual: 199,
+    trial: null,
+    popular: false,
+    features: ['Everything in Pro', '10 team seats', 'White-label reports', 'API access']
+  }
+];
+
+// ── RENDER STEP SIDEBAR ───────────────────────────
+function renderSteps() {
+  const wrap = document.getElementById('stepLineWrap');
+  wrap.innerHTML = steps.map((s, i) => {
+    const state = s.n < currentStep ? 'done' : s.n === currentStep ? 'active' : 'future';
+    const connState = s.n < currentStep ? 'done' : '';
+    return `
+      <div class="step-row">
+        <div class="step-col">
+          <div class="step-circle ${state}">
+            ${state === 'done' ? '✓' : s.n}
+          </div>
+          ${i < steps.length - 1 ? `<div class="step-connector ${connState}"></div>` : ''}
+        </div>
+        <div class="step-info">
+          <div class="step-title ${state}">${s.title}</div>
+          <div class="step-desc ${state}">${s.desc}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ── RENDER PLANS ──────────────────────────────────
+function renderPlans() {
+  const grid = document.getElementById('planGrid');
+  grid.innerHTML = plans.map(p => {
+    const price = billingAnnual ? p.annual : p.monthly;
+    const sel = selectedPlan === p.id ? 'selected' : '';
+    const pop = p.popular ? 'popular' : '';
+    return `
+      <div class="plan-option ${sel} ${pop}" onclick="selectPlan('${p.id}')">
+        ${p.popular ? '<div class="plan-popular-bg"></div>' : ''}
+        <div class="plan-radio"><div class="plan-radio-dot"></div></div>
+        <div class="plan-body">
+          <div class="plan-top">
+            <span class="plan-name-text">${p.name}</span>
+            ${p.badge ? `<span class="plan-badge popular">${p.badge}</span>` : ''}
+          </div>
+          <div class="plan-desc-text">${p.desc}</div>
+          <div class="plan-features-mini">
+            ${p.features.slice(0,3).map(f => `<span class="plan-feat">${f}</span>`).join('')}
+            ${p.features.length > 3 ? `<span class="plan-feat">+${p.features.length - 3} more</span>` : ''}
+          </div>
+        </div>
+        <div class="plan-price-block">
+          <div class="plan-amount">$${price}</div>
+          <div class="plan-period">/month</div>
+          ${p.trial ? `<div class="plan-trial">${p.trial}</div>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function selectPlan(id) {
+  selectedPlan = id;
+  renderPlans();
+  const p = plans.find(x => x.id === id);
+  document.getElementById('selectedPlanName').textContent = p.name;
+}
+
+function toggleBilling() {
+  billingAnnual = !billingAnnual;
+  const track = document.getElementById('billingToggle');
+  track.classList.toggle('on', billingAnnual);
+  document.getElementById('monthlyLabel').classList.toggle('active', !billingAnnual);
+  document.getElementById('annualLabel').classList.toggle('active', billingAnnual);
+  renderPlans();
+}
+
+// ── NAVIGATION ────────────────────────────────────
+function goToStep(n) {
+  document.getElementById(`panel-${currentStep}`).classList.remove('active');
+  currentStep = n;
+  document.getElementById(`panel-${currentStep}`).classList.add('active');
+  renderSteps();
+}
+
+// ── VALIDATION ────────────────────────────────────
+function showError(id, show) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('show', show);
+}
+function markField(id, error) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('error', error);
+}
+
+function validateStep1() {
+  const fn    = document.getElementById('firstName').value.trim();
+  const ln    = document.getElementById('lastName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const pw    = document.getElementById('password').value;
+  const terms = document.getElementById('termsCheck').checked;
+
+  let valid = true;
+
+  showError('firstNameError', !fn);  markField('firstName', !fn);
+  showError('lastNameError',  !ln);  markField('lastName',  !ln);
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  showError('emailError',  !emailOk); markField('email', !emailOk);
+  const pwOk = pw.length >= 8;
+  showError('passwordError', !pwOk); markField('password', !pwOk);
+  showError('termsError', !terms);
+
+  if (!fn || !ln || !emailOk || !pwOk || !terms) return;
+
+  // Show loading, then advance
+  showLoading('Creating your account…', 'Just a moment while we set up your workspace.');
+  setTimeout(() => {
+    hideLoading();
+    document.getElementById('welcomeName').textContent = fn;
+    // In production: redirect to verify email after account creation
+    // window.location = 'terravo-verify-email.html';
+    goToStep(2);
+  }, 1800);
+}
+
+function validateStep2() {
+  showLoading('Setting up your plan…', 'Activating your ' + plans.find(p=>p.id===selectedPlan).name + ' account.');
+  setTimeout(() => {
+    hideLoading();
+    // In production: redirect to Stripe checkout, which returns to billing-success
+    // window.location = 'terravo-billing-success.html';
+    goToStep(3);
+  }, 1500);
+}
+
+function runFirstAnalysis() {
+  const val = document.getElementById('firstAnalysisInput').value.trim();
+  if (!val) {
+    document.getElementById('firstAnalysisInput').classList.add('error');
+    document.getElementById('firstAnalysisInput').focus();
+    return;
+  }
+  showLoading('Analysing property…', 'Pulling data on ' + val);
+  setTimeout(() => { window.location = 'terravo-report.html'; }, 1600);
+}
+
+function simulateOAuth(provider) {
+  showLoading(`Connecting to ${provider}…`, 'Authenticating your account securely.');
+  setTimeout(() => { hideLoading(); goToStep(2); }, 1600);
+}
+
+// ── LOADING ───────────────────────────────────────
+function showLoading(title, sub) {
+  document.getElementById('loadingTitle').textContent = title;
+  document.getElementById('loadingSub').textContent = sub;
+  document.getElementById('loadingOverlay').classList.add('show');
+}
+function hideLoading() {
+  document.getElementById('loadingOverlay').classList.remove('show');
+}
+
+// ── PASSWORD STRENGTH ─────────────────────────────
+function checkPwStrength(pw) {
+  const el = document.getElementById('pwStrength');
+  if (!pw) { el.style.display = 'none'; return; }
+  el.style.display = 'block';
+
+  let score = 0;
+  if (pw.length >= 8)  score++;
+  if (pw.length >= 12) score++;
+  if (/[A-Z]/.test(pw) && /[0-9]/.test(pw)) score++;
+  if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+  const bars  = [document.getElementById('pb1'),document.getElementById('pb2'),document.getElementById('pb3'),document.getElementById('pb4')];
+  const label = document.getElementById('pwLabel');
+  const cls   = score <= 1 ? 'weak' : score <= 2 ? 'medium' : 'strong';
+  const names = ['','Weak','Fair','Good','Strong'];
+
+  bars.forEach((b, i) => {
+    b.className = 'pw-bar';
+    if (i < score) b.classList.add(cls);
+  });
+  label.textContent = names[score] || 'Weak';
+  label.style.color = score <= 1 ? 'var(--red)' : score <= 2 ? '#F59E0B' : '#16A34A';
+}
+
+// ── INIT ─────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  renderSteps();
+  renderPlans();
+  selectPlan('pro');
+});
+</script>
+
+<!-- Cookie Banner -->
+<div class="cookie-banner" id="cookieBanner">
+  <span class="cookie-icon">🍪</span>
+  <div class="cookie-text">
+    <div class="cookie-title">We use cookies</div>
+    <div class="cookie-desc">We use essential cookies to keep you signed in, and optional analytics cookies to improve the product. See our <a href="terravo-privacy.html">Privacy Policy</a> for details.</div>
+  </div>
+  <div class="cookie-btns">
+    <button class="cookie-btn accept" onclick="setCookieConsent('all')">Accept all</button>
+    <button class="cookie-btn necessary" onclick="setCookieConsent('necessary')">Necessary only</button>
+    <button class="cookie-btn decline" onclick="setCookieConsent('decline')">Decline</button>
+  </div>
+</div>
+<script>
+(function(){
+  if(!localStorage.getItem('tv_cookie_consent')){
+    setTimeout(()=>{
+      const b=document.getElementById('cookieBanner');
+      if(b) b.classList.add('visible');
+    },1200);
+  }
+})();
+function setCookieConsent(val){
+  localStorage.setItem('tv_cookie_consent', val);
+  const b=document.getElementById('cookieBanner');
+  if(b){ b.style.transition='transform 0.3s ease'; b.style.transform='translateY(100%)'; }
+}
+</script>
+
+</body>
+</html>

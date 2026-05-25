@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terravo — Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0A0E1A;--ink2:#1C2340;--lime:#C8F53C;--lime2:#A8D820;--teal:#3DD9C5;--blue:#5B8BF5;--slate:#6B7A99;--mist:#F0F2F8;--white:#FFFFFF;--border:#E2E6F0;--red:#EF4444;--sidebar:260px}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--mist);color:var(--ink);display:flex;flex-direction:column}
+
+/* NAV */
+.topnav{height:60px;background:var(--ink);display:flex;align-items:center;padding:0 24px;gap:20px;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,0.06);position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.logo-badge{width:26px;height:26px;border-radius:6px;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.nav-icon-btn{background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.5);padding:6px;border-radius:6px;transition:color 0.2s,background 0.2s;display:flex;align-items:center}
+.nav-icon-btn:hover{color:var(--white);background:rgba(255,255,255,0.08)}
+.avatar-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.07);border-radius:20px;padding:4px 12px 4px 4px;cursor:pointer}
+.avatar-circle{width:28px;height:28px;border-radius:50%;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.avatar-name{font-size:0.82rem;color:rgba(255,255,255,0.8)}
+
+/* LAYOUT */
+.app-body{display:flex;flex:1;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar);background:var(--white);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.sidebar-section{padding:20px 16px 8px}
+.sidebar-label{font-size:0.68rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--slate);padding:0 8px;margin-bottom:6px}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;transition:background 0.15s;text-decoration:none;color:var(--ink2);font-size:0.875rem;margin-bottom:2px}
+.sidebar-item svg{color:var(--slate);flex-shrink:0}
+.sidebar-item:hover{background:var(--mist)}
+.sidebar-item.active{background:rgba(200,245,60,0.12);color:var(--ink);font-weight:500}
+.sidebar-item.active svg{color:var(--lime2)}
+.sidebar-divider{height:1px;background:var(--border);margin:8px 16px}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto}
+
+/* PAGE HEADER */
+.page-header{background:var(--ink);padding:28px 36px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.05)}
+.page-header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(200,245,60,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(200,245,60,0.03) 1px,transparent 1px);background-size:40px 40px}
+.page-header::after{content:'';position:absolute;top:-80px;right:-60px;width:360px;height:360px;background:radial-gradient(circle,rgba(200,245,60,0.07) 0%,transparent 60%);pointer-events:none}
+.ph-inner{position:relative;z-index:1}
+.ph-eyebrow{font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--lime);margin-bottom:6px}
+.ph-title{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--white)}
+.ph-sub{font-size:0.875rem;color:rgba(255,255,255,0.4);margin-top:4px}
+
+/* CONTENT */
+.content{padding:28px 36px;display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start}
+
+/* SETTINGS NAV */
+.settings-nav{background:var(--white);border-radius:12px;border:1px solid var(--border);overflow:hidden;position:sticky;top:20px}
+.settings-nav-item{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;transition:background 0.15s;font-size:0.875rem;color:var(--ink2);border-left:3px solid transparent;text-decoration:none}
+.settings-nav-item svg{color:var(--slate);flex-shrink:0;width:16px;height:16px}
+.settings-nav-item:hover{background:var(--mist)}
+.settings-nav-item.active{background:rgba(200,245,60,0.08);color:var(--ink);font-weight:500;border-left-color:var(--lime2)}
+.settings-nav-item.active svg{color:var(--lime2)}
+.settings-nav-item.danger{color:var(--red)}
+.settings-nav-item.danger svg{color:var(--red)}
+.settings-nav-item.danger:hover{background:#FFF0F0}
+.settings-nav-divider{height:1px;background:var(--border)}
+
+/* PANELS */
+.settings-panels{display:flex;flex-direction:column;gap:20px}
+.settings-panel{background:var(--white);border-radius:14px;border:1px solid var(--border);overflow:hidden;display:none}
+.settings-panel.active{display:block}
+
+.panel-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.panel-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--ink)}
+.panel-body{padding:24px}
+
+/* Form rows */
+.setting-row{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:16px 0;border-bottom:1px solid var(--mist)}
+.setting-row:last-child{border-bottom:none;padding-bottom:0}
+.setting-row:first-child{padding-top:0}
+.setting-info{flex:1}
+.setting-name{font-size:0.875rem;font-weight:500;color:var(--ink);margin-bottom:2px}
+.setting-desc{font-size:0.78rem;color:var(--slate);line-height:1.4}
+.setting-control{flex-shrink:0;display:flex;align-items:center;gap:10px}
+
+/* Inputs */
+.s-input{background:var(--mist);border:1.5px solid var(--border);border-radius:8px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:0.875rem;color:var(--ink);outline:none;transition:border-color 0.2s,box-shadow 0.2s;min-width:220px}
+.s-input:focus{border-color:var(--ink);background:var(--white);box-shadow:0 0 0 3px rgba(10,14,26,0.06)}
+.s-input-sm{min-width:140px}
+.s-input-full{width:100%}
+.field-label-sm{font-size:0.78rem;font-weight:500;color:var(--ink);margin-bottom:5px;display:block}
+.form-group-sm{margin-bottom:14px}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+
+/* Toggle switch */
+.toggle-wrap{display:flex;align-items:center;gap:10px}
+.toggle-track{width:42px;height:23px;border-radius:12px;cursor:pointer;position:relative;transition:background 0.2s;flex-shrink:0}
+.toggle-track.off{background:var(--border)}
+.toggle-track.on{background:var(--ink)}
+.toggle-track.lime-on{background:var(--lime2)}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:var(--white);transition:transform 0.2s cubic-bezier(0.4,0,0.2,1);box-shadow:0 1px 4px rgba(0,0,0,0.15)}
+.toggle-track.on .toggle-thumb,.toggle-track.lime-on .toggle-thumb{transform:translateX(19px)}
+.toggle-label{font-size:0.82rem;color:var(--slate)}
+
+/* Buttons */
+.btn-save{font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:500;background:var(--ink);color:var(--white);border:none;border-radius:8px;padding:9px 20px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.btn-save:hover{background:var(--ink2);transform:translateY(-1px)}
+.btn-save.lime{background:var(--lime);color:var(--ink)}
+.btn-save.lime:hover{background:var(--lime2)}
+.btn-outline{font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:500;background:none;border:1.5px solid var(--border);color:var(--ink2);border-radius:8px;padding:8px 16px;cursor:pointer;transition:all 0.2s}
+.btn-outline:hover{border-color:var(--ink);color:var(--ink)}
+.btn-danger{font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:500;background:none;border:1.5px solid #FECACA;color:var(--red);border-radius:8px;padding:8px 16px;cursor:pointer;transition:all 0.2s}
+.btn-danger:hover{background:#FFF0F0;border-color:var(--red)}
+
+/* Avatar upload */
+.avatar-section{display:flex;align-items:center;gap:20px;padding:16px 0;border-bottom:1px solid var(--mist);margin-bottom:16px}
+.avatar-big{width:64px;height:64px;border-radius:50%;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;flex-shrink:0}
+.avatar-upload-info{flex:1}
+.avatar-upload-name{font-size:0.9rem;font-weight:600;color:var(--ink);margin-bottom:2px}
+.avatar-upload-note{font-size:0.75rem;color:var(--slate)}
+.avatar-upload-btns{display:flex;gap:8px;margin-top:8px}
+
+/* Plan card */
+.plan-current{background:var(--ink);border-radius:12px;padding:20px;margin-bottom:20px;position:relative;overflow:hidden}
+.plan-current::after{content:'';position:absolute;right:-30px;top:-30px;width:180px;height:180px;background:radial-gradient(circle,rgba(200,245,60,0.1) 0%,transparent 65%)}
+.plan-name-lbl{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:4px}
+.plan-name-val{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--lime);margin-bottom:2px}
+.plan-billing{font-size:0.82rem;color:rgba(255,255,255,0.45)}
+.plan-renews{font-size:0.75rem;color:rgba(255,255,255,0.3);margin-top:4px}
+.plan-actions{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+.btn-plan{font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:500;padding:8px 14px;border-radius:7px;cursor:pointer;transition:all 0.2s}
+.btn-plan.upgrade{background:var(--lime);color:var(--ink);border:none}
+.btn-plan.upgrade:hover{background:var(--lime2)}
+.btn-plan.cancel{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.6)}
+.btn-plan.cancel:hover{background:rgba(255,255,255,0.12);color:var(--white)}
+
+/* Invoice table */
+.invoice-table{width:100%;border-collapse:collapse}
+.invoice-table th{font-size:0.68rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:var(--slate);padding:8px 0;border-bottom:1px solid var(--border);text-align:left}
+.invoice-table td{padding:11px 0;font-size:0.84rem;color:var(--ink2);border-bottom:1px solid var(--mist)}
+.invoice-table tr:last-child td{border-bottom:none}
+.inv-status{font-size:0.7rem;font-weight:600;padding:2px 8px;border-radius:20px;background:#F0FFF4;color:#166534}
+
+/* Notification grid */
+.notif-group-title{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--mist)}
+
+/* Danger zone */
+.danger-zone{border:1.5px solid #FECACA;border-radius:12px;padding:20px;margin-top:16px}
+.danger-title{font-size:0.875rem;font-weight:600;color:var(--red);margin-bottom:4px}
+.danger-desc{font-size:0.8rem;color:var(--slate);margin-bottom:14px;line-height:1.5}
+
+/* Toast */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--ink);color:var(--white);border-radius:10px;padding:13px 18px;font-size:0.875rem;font-weight:500;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,0.2);z-index:999;transform:translateY(20px);opacity:0;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{font-size:16px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp 0.4s ease both}
+
+@media(max-width:900px){.sidebar{display:none}.content{grid-template-columns:1fr;padding:16px}.page-header{padding:20px}.settings-nav{position:static;display:flex;overflow-x:auto;border-radius:10px}.settings-nav-item{white-space:nowrap;border-left:none;border-bottom:3px solid transparent}.settings-nav-item.active{border-bottom-color:var(--lime2);border-left-color:transparent}}
+
+/* ── MOBILE NAV ─────────────────────────────────────────────── */
+.mobile-nav-toggle {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  color: rgba(255,255,255,0.7); padding: 6px;
+  border-radius: 6px; transition: color 0.2s, background 0.2s;
+  align-items: center; justify-content: center;
+}
+.mobile-nav-toggle:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+
+.mobile-sidebar-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(10,14,26,0.6); z-index: 200;
+  backdrop-filter: blur(2px);
+}
+.mobile-sidebar-overlay.open { display: block; }
+
+.sidebar.mobile-open {
+  transform: translateX(0) !important;
+}
+
+@media (max-width: 900px) {
+  .mobile-nav-toggle { display: flex; }
+  .app-body { overflow: visible; }
+  .sidebar {
+    position: fixed !important; top: 60px; left: 0; bottom: 0;
+    z-index: 201; transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+  }
+  .main { overflow-y: auto; }
+}
+
+/* ── TOAST SYSTEM ───────────────────────────────────────────────── */
+.tv-toast-container {
+  position: fixed; bottom: 28px; right: 28px; z-index: 9998;
+  display: flex; flex-direction: column; gap: 10px;
+  pointer-events: none;
+}
+.tv-toast {
+  background: var(--ink); color: var(--white);
+  border-radius: 11px; padding: 13px 18px;
+  font-size: 0.875rem; font-weight: 500;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+  border: 1px solid rgba(255,255,255,0.07);
+  transform: translateX(120%); opacity: 0;
+  transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1), opacity 0.32s ease;
+  pointer-events: all; cursor: pointer; max-width: 340px;
+  min-width: 220px;
+}
+.tv-toast.show { transform: translateX(0); opacity: 1; }
+.tv-toast.hide { transform: translateX(120%); opacity: 0; }
+.tv-toast-icon { font-size: 16px; flex-shrink: 0; }
+.tv-toast-msg { flex: 1; line-height: 1.4; }
+.tv-toast-close { color: rgba(255,255,255,0.35); font-size: 16px; flex-shrink: 0; background: none; border: none; cursor: pointer; padding: 0; line-height: 1; transition: color 0.15s; }
+.tv-toast-close:hover { color: rgba(255,255,255,0.8); }
+.tv-toast.success .tv-toast-icon { color: #4ADE80; }
+.tv-toast.error   .tv-toast-icon { color: #F87171; }
+.tv-toast.warning .tv-toast-icon { color: #FBBF24; }
+.tv-toast.info    .tv-toast-icon { color: var(--teal, #3DD9C5); }
+
+</style>
+</head>
+<body>
+
+
+
+<nav class="topnav">
+  <a href="terravo-homepage.html" class="nav-logo">
+    <div class="logo-badge">T</div>
+    Terravo
+  </a>
+  <button class="mobile-nav-toggle" onclick="openMobileNav()" title="Menu" aria-label="Open menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <div class="nav-search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="Enter a property address…">
+    <button class="nav-search-btn" onclick="window.location='terravo-report.html'">Analyse →</button>
+  </div>
+  <div class="nav-right">
+    <button class="nav-icon-btn" onclick="window.location='terravo-portfolio.html'" title="Portfolio">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </button>
+    <button class="nav-icon-btn" title="Notifications">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    </button>
+    <div class="avatar-pill" onclick="window.location='terravo-settings.html'" style="cursor:pointer">
+      <div class="avatar-circle">JD</div>
+      <span class="avatar-name">John</span>
+    </div>
+  </div>
+</nav>
+
+<div class="app-body">
+    <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Menu</div>
+      <a href="terravo-dashboard.html" class="sidebar-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="terravo-dashboard.html" class="sidebar-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Analyse Property
+      </a>
+      <a href="terravo-portfolio.html" class="sidebar-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Portfolio
+      </a>
+      <a href="terravo-report.html" class="sidebar-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Reports
+      </a>
+      <a href="terravo-settings.html" class="sidebar-item active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        Settings
+      </a>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Account</div>
+      <a href="terravo-pricing.html" class="sidebar-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Upgrade plan
+      </a>
+      <a href="terravo-privacy.html" class="sidebar-item" style="font-size:0.8rem;color:var(--slate)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Privacy Policy
+      </a>
+      <a href="terravo-terms.html" class="sidebar-item" style="font-size:0.8rem;color:var(--slate)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Terms of Service
+      </a>
+      <a href="terravo-signin.html" class="sidebar-item" style="color:#EF4444">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign out
+      </a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="page-header">
+      <div class="ph-inner fu">
+        <div class="ph-eyebrow">Account</div>
+        <h1 class="ph-title">Settings</h1>
+        <p class="ph-sub">Manage your profile, billing, and preferences</p>
+      </div>
+    </div>
+
+    <div class="content fu">
+      <!-- Settings nav -->
+      <div class="settings-nav">
+        <a class="settings-nav-item active" onclick="event.preventDefault();showPanel('profile',this)" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg> Profile
+        </a>
+        <a class="settings-nav-item" onclick="event.preventDefault();showPanel('billing',this)" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Billing & Plan
+        </a>
+        <a class="settings-nav-item" onclick="event.preventDefault();showPanel('notifications',this)" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> Notifications
+        </a>
+        <a class="settings-nav-item" onclick="event.preventDefault();showPanel('security',this)" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Security
+        </a>
+        <a class="settings-nav-item" onclick="event.preventDefault();showPanel('preferences',this)" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Preferences
+        </a>
+        <div class="settings-nav-divider"></div>
+        <a class="settings-nav-item danger" href="terravo-signin.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Sign out
+        </a>
+      </div>
+
+      <!-- Panels -->
+      <div class="settings-panels">
+
+        <!-- PROFILE -->
+        <div class="settings-panel active" id="panel-profile">
+          <div class="panel-header"><div class="panel-title">Profile information</div><button class="btn-save" onclick="saveToast('Profile saved')">Save changes</button></div>
+          <div class="panel-body">
+            <div class="avatar-section">
+              <div class="avatar-big">JD</div>
+              <div class="avatar-upload-info">
+                <div class="avatar-upload-name">John Doe</div>
+                <div class="avatar-upload-note">JPG, PNG or WebP. Max 2MB.</div>
+                <div class="avatar-upload-btns">
+                  <button class="btn-outline" style="font-size:0.78rem;padding:6px 12px">Upload photo</button>
+                  <button class="btn-danger" style="font-size:0.78rem;padding:6px 12px">Remove</button>
+                </div>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div><label class="field-label-sm">First name</label><input class="s-input s-input-full" value="John"></div>
+              <div><label class="field-label-sm">Last name</label><input class="s-input s-input-full" value="Doe"></div>
+            </div>
+            <div class="form-group-sm"><label class="field-label-sm">Email address</label><input class="s-input s-input-full" value="john.doe@email.com"></div>
+            <div class="form-group-sm"><label class="field-label-sm">Phone number (optional)</label><input class="s-input s-input-full" placeholder="+1 (613) 555-0100"></div>
+            <div class="form-group-sm"><label class="field-label-sm">City / Province</label><input class="s-input s-input-full" value="Ottawa, ON"></div>
+            <div class="form-group-sm"><label class="field-label-sm">Investor type</label>
+              <select class="s-input s-input-full"><option>Individual investor</option><option>Buyer's agent</option><option>Property manager</option><option>Mortgage broker</option><option>Other</option></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- BILLING -->
+        <div class="settings-panel" id="panel-billing">
+          <div class="panel-header"><div class="panel-title">Billing & Plan</div></div>
+          <div class="panel-body">
+            <div class="plan-current">
+              <div class="plan-name-lbl">Current plan</div>
+              <div class="plan-name-val">Pro</div>
+              <div class="plan-billing">$79 / month · billed monthly</div>
+              <div class="plan-renews">Renews June 19, 2026</div>
+              <div class="plan-actions">
+                <button class="btn-plan upgrade" onclick="window.location='terravo-pricing.html'">Upgrade to Agency</button>
+                <button class="btn-plan cancel" onclick="if(confirm('Cancel your Pro plan? Access continues until June 19, 2026.')) saveToast('Plan cancellation scheduled — effective June 19, 2026')">Cancel plan</button>
+              </div>
+            </div>
+
+            <div class="setting-row" style="padding-top:0">
+              <div class="setting-info"><div class="setting-name">Payment method</div><div class="setting-desc">Visa ending in 4242 · Expires 08/28</div></div>
+              <div class="setting-control"><button class="btn-outline" onclick="saveToast('Card update coming soon — connect Stripe to enable')">Update card</button></div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><div class="setting-name">Billing email</div><div class="setting-desc">Invoices sent to john.doe@email.com</div></div>
+              <div class="setting-control"><button class="btn-outline" onclick="saveToast('Billing email updated')">Change</button></div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><div class="setting-name">Invoice history</div><div class="setting-desc">Download past invoices as PDF</div></div>
+            </div>
+            <table class="invoice-table">
+              <thead><tr><th>Date</th><th>Amount</th><th>Plan</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>May 19, 2026</td><td>$79.00</td><td>Pro</td><td><span class="inv-status">Paid</span></td><td><button class="btn-outline" style="font-size:0.75rem;padding:4px 10px">PDF</button></td></tr>
+                <tr><td>Apr 19, 2026</td><td>$79.00</td><td>Pro</td><td><span class="inv-status">Paid</span></td><td><button class="btn-outline" style="font-size:0.75rem;padding:4px 10px">PDF</button></td></tr>
+                <tr><td>Mar 19, 2026</td><td>$79.00</td><td>Pro</td><td><span class="inv-status">Paid</span></td><td><button class="btn-outline" style="font-size:0.75rem;padding:4px 10px">PDF</button></td></tr>
+                <tr><td>Feb 19, 2026</td><td>$29.00</td><td>Starter</td><td><span class="inv-status">Paid</span></td><td><button class="btn-outline" style="font-size:0.75rem;padding:4px 10px">PDF</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <div class="settings-panel" id="panel-notifications">
+          <div class="panel-header"><div class="panel-title">Notification preferences</div><button class="btn-save" onclick="saveToast('Notification preferences saved')">Save changes</button></div>
+          <div class="panel-body">
+            <div class="notif-group-title">Property alerts</div>
+            <div class="setting-row" style="padding-top:0">
+              <div class="setting-info"><div class="setting-name">Price changes on watched properties</div><div class="setting-desc">Email when a listed price changes by more than $10k</div></div>
+              <div class="setting-control"><div class="toggle-wrap"><div class="toggle-track on" onclick="this.classList.toggle('on');this.classList.toggle('off')"><div class="toggle-thumb"></div></div></div></div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><div class="setting-name">New comparable STR listings</div><div class="setting-desc">Alert when new Airbnb competition enters your watched area</div></div>
+              <div class="setting-control"><div class="toggle-wrap"><div class="toggle-track on" onclick="this.classList.toggle('on');this.classList.toggle('off')"><div class="toggle-thumb"></div></div></div></div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><div class="setting-name">Score changes</div><div class="setting-desc">Email when a property's STR, LTR, or Capital Growth score changes by ±5 pts</div></div>
+              <div class="setting-control"><div class="toggle-wrap"><div class="toggle-track off" onclick="this.classList.toggle('on');this.classList.toggle('off')"><div class="toggle-thumb"></div></div></div></div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><div class="setting-name">Weekly portfolio digest</div><div class="setting-desc">Summary email every Monday with portfolio highlights</div></div>
+              <div class="setting-control"><div class="toggle-wrap"><div class="toggle-track on" onclick="this.classList.toggle('on');this.classList.toggle('off')"><div class="toggle-thumb"></div></div></div></div>
+            </div>
+            <div class="notif-group-title" style="margin-top:20px">Account & product</div>
+            <div class="setting-row" style="padding-top:0">
+              <div class="setting-info"><div class="setting-name">Product updates & new features</div><div class="setting-desc">Occasional emails about new Terravo features</div></div>
+              <div class="setting-control"><div class="toggle-wrap"><div class="toggle-track on" onclick="this.classList.toggle('on');this.classList.toggle('off')"><div class="toggle-thumb"></div></div></div></div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><div class="setting-name">Billing notifications</div><div class="setting-desc">Receipts, renewals, and payment alerts — always on</div></div>
+              <div class="setting-control"><div class="toggle-wrap"><div class="toggle-track lime-on" style="cursor:not-allowed"><div class="toggle-thumb"></div></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECURITY -->
+        <div class="settings-panel" id="panel-security">
+          <div class="panel-header"><div class="panel-title">Security</div></div>
+          <div class="panel-body">
+            <div class="setting-row" style="padding-top:0">
+              <div class="setting-info"><div class="setting-name">Password</div><div class="setting-desc">Last changed 3 months ago</div></div>
+              <div class="setting-control"><button class="btn-outline" onclick="saveToast('Password reset email sent')">Change password</button></div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><div class="setting-name">Two-factor authentication</div><div class="setting-desc">Add an extra layer of security to your account via authenticator app</div></div>
+              <div class="setting-control"><button class="btn-save">Enable 2FA</button></div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><div class="setting-name">Connected accounts</div><div class="setting-desc">Google — john.doe@gmail.com</div></div>
+              <div class="setting-control"><button class="btn-danger">Disconnect</button></div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><div class="setting-name">Active sessions</div><div class="setting-desc">MacBook Pro · Ottawa, ON · Active now</div></div>
+              <div class="setting-control"><button class="btn-outline" onclick="saveToast('All other sessions signed out')">Sign out all others</button></div>
+            </div>
+            <div class="danger-zone">
+              <div class="danger-title">Danger zone</div>
+              <div class="danger-desc">Permanently delete your account and all portfolio data. This action cannot be undone.</div>
+              <button class="btn-danger">Delete my account</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PREFERENCES -->
+        <div class="settings-panel" id="panel-preferences">
+          <div class="panel-header"><div class="panel-title">Preferences</div><button class="btn-save" onclick="saveToast('Preferences saved')">Save changes</button></div>
+          <div class="panel-body">
+            <div class="setting-row" style="padding-top:0">
+              <div class="setting-info"><div class="setting-name">Default analysis strategy</div><div class="setting-desc">Which score to highlight first on every report</div></div>
+              <div class="setting-control">
+                <select class="s-input s-input-sm"><option>Best fit (AI recommended)</option><option>Short-Term Rental</option><option>Long-Term Rental</option><option>Capital Growth</option></select>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><div class="setting-name">Default city</div><div class="setting-desc">Pre-fill city when searching addresses</div></div>
+              <div class="setting-control"><input class="s-input s-input-sm" value="Ottawa, ON"></div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><div class="setting-name">Currency</div><div class="setting-desc">All amounts displayed in</div></div>
+              <div class="setting-control"><select class="s-input s-input-sm"><option>CAD ($)</option><option>USD ($)</option></select></div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><div class="setting-name">Dark mode</div><div class="setting-desc">Use dark theme across the app</div></div>
+              <div class="setting-control"><div class="toggle-wrap"><div class="toggle-track off" onclick="this.classList.toggle('on');this.classList.toggle('off')"><div class="toggle-thumb"></div></div></div></div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><div class="setting-name">Compact table view</div><div class="setting-desc">Reduce row height in portfolio table</div></div>
+              <div class="setting-control"><div class="toggle-wrap"><div class="toggle-track off" onclick="this.classList.toggle('on');this.classList.toggle('off')"><div class="toggle-thumb"></div></div></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+function showPanel(id, el) {
+  document.querySelectorAll('.settings-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.settings-nav-item').forEach(i=>i.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  el.classList.add('active');
+  event.preventDefault();
+}
+let toastTimer;
+function saveToast(msg) {
+  tvToast.success(msg || 'Changes saved');
+}
+</script>
+
+<div class="mobile-sidebar-overlay" id="mobileSidebarOverlay" onclick="closeMobileNav()"></div>
+<script>
+function openMobileNav(){
+  document.querySelector('.sidebar').classList.add('mobile-open');
+  document.getElementById('mobileSidebarOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeMobileNav(){
+  document.querySelector('.sidebar').classList.remove('mobile-open');
+  document.getElementById('mobileSidebarOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeMobileNav(); });
+</script>
+
+<!-- App footer -->
+<div style="padding:16px 36px;border-top:1px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;flex-shrink:0">
+  <span style="font-size:0.75rem;color:var(--slate)">© 2026 Terravo Technologies Inc.</span>
+  <div style="display:flex;gap:16px">
+    <a href="terravo-privacy.html" style="font-size:0.75rem;color:var(--slate);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--slate)'">Privacy Policy</a>
+    <a href="terravo-terms.html" style="font-size:0.75rem;color:var(--slate);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='var(--ink)'" onmouseout="this.style.color='var(--slate)'">Terms of Service</a>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="tv-toast-container" id="tvToastContainer"></div>
+<script>
+window.tvToast = (function(){
+  const icons = { success:'✓', error:'✕', warning:'⚠', info:'ℹ' };
+  const container = document.getElementById('tvToastContainer');
+  let _id = 0;
+  function show(msg, type='success', duration=3000){
+    const id = ++_id;
+    const el = document.createElement('div');
+    el.className = 'tv-toast ' + type;
+    el.id = 'tvt-' + id;
+    el.innerHTML = `<span class="tv-toast-icon">${icons[type]||'✓'}</span><span class="tv-toast-msg">${msg}</span><button class="tv-toast-close" onclick="tvToast.dismiss('tvt-${id}')">×</button>`;
+    el.onclick = (e) => { if(!e.target.classList.contains('tv-toast-close')) tvToast.dismiss('tvt-'+id); };
+    container.appendChild(el);
+    requestAnimationFrame(()=>{ requestAnimationFrame(()=>{ el.classList.add('show'); }); });
+    setTimeout(()=>tvToast.dismiss('tvt-'+id), duration);
+    return id;
+  }
+  function dismiss(elId){
+    const el = document.getElementById(elId);
+    if(!el) return;
+    el.classList.remove('show'); el.classList.add('hide');
+    setTimeout(()=>el.remove(), 350);
+  }
+  return { show, dismiss,
+    success: (m,d)=>show(m,'success',d),
+    error:   (m,d)=>show(m,'error',d),
+    warning: (m,d)=>show(m,'warning',d),
+    info:    (m,d)=>show(m,'info',d)
+  };
+})();
+</script>
+
+</body>
+</html>

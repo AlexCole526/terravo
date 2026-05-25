@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terravo — Terms of Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0A0E1A;--ink2:#1C2340;--lime:#C8F53C;--lime2:#A8D820;--slate:#6B7A99;--mist:#F0F2F8;--white:#FFFFFF;--border:#E2E6F0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--ink)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:66px;background:rgba(255,255,255,0.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo-badge{width:26px;height:26px;border-radius:6px;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.nav-links{display:flex;gap:20px;align-items:center}
+.nav-links a{font-size:0.875rem;color:var(--slate);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);font-weight:500}
+
+.layout{display:grid;grid-template-columns:240px 1fr;gap:0;max-width:1100px;margin:0 auto;padding:100px 5vw 80px;align-items:start}
+
+/* TOC sidebar */
+.toc{position:sticky;top:90px}
+.toc-title{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate);margin-bottom:12px}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:4px}
+.toc-item a{font-size:0.82rem;color:var(--slate);text-decoration:none;display:block;padding:5px 10px;border-radius:6px;border-left:2px solid transparent;transition:all 0.15s;line-height:1.4}
+.toc-item a:hover{color:var(--ink);background:var(--mist)}
+.toc-item a.active{color:var(--ink);font-weight:500;border-left-color:var(--lime2);background:rgba(200,245,60,0.08)}
+
+/* Content */
+.content{padding-left:48px;border-left:1px solid var(--border)}
+.doc-header{margin-bottom:48px}
+.doc-eyebrow{font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--slate);margin-bottom:10px}
+.doc-title{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--ink);margin-bottom:12px;line-height:1.1}
+.doc-meta{font-size:0.84rem;color:var(--slate);display:flex;gap:20px;flex-wrap:wrap}
+.doc-meta span{display:flex;align-items:center;gap:5px}
+
+.doc-intro{background:var(--mist);border-radius:12px;padding:20px 22px;margin-bottom:40px;font-size:0.875rem;color:var(--slate);line-height:1.65;border-left:3px solid var(--lime2)}
+.doc-intro strong{color:var(--ink)}
+
+.section{margin-bottom:48px;scroll-margin-top:90px}
+.section-num{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate);margin-bottom:6px}
+.section-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;color:var(--ink);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.section p{font-size:0.9rem;color:#374151;line-height:1.75;margin-bottom:14px}
+.section p:last-child{margin-bottom:0}
+.section ul,.section ol{padding-left:20px;margin-bottom:14px}
+.section li{font-size:0.9rem;color:#374151;line-height:1.7;margin-bottom:6px}
+.section a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.highlight-box{background:rgba(200,245,60,0.08);border:1px solid rgba(200,245,60,0.2);border-radius:10px;padding:16px 18px;margin:16px 0;font-size:0.875rem;color:var(--ink2);line-height:1.6}
+.highlight-box strong{color:var(--ink)}
+.warn-box{background:#FFF7ED;border:1px solid #FDE68A;border-radius:10px;padding:16px 18px;margin:16px 0;font-size:0.875rem;color:#92400E;line-height:1.6}
+
+footer{background:var(--ink);padding:40px 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;border-top:1px solid rgba(255,255,255,0.06)}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--white);display:flex;align-items:center;gap:8px;text-decoration:none}
+.footer-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap}
+.footer-links a{font-size:0.84rem;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:rgba(255,255,255,0.8)}
+.footer-links a.active{color:rgba(255,255,255,0.8)}
+.footer-copy{font-size:0.78rem;color:rgba(255,255,255,0.2);width:100%;text-align:center;margin-top:10px}
+
+@media(max-width:800px){.layout{grid-template-columns:1fr;padding:90px 20px 60px}.toc{display:none}.content{padding-left:0;border-left:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="terravo-homepage.html" class="nav-logo"><div class="logo-badge">T</div>Terravo</a>
+  <div class="nav-links">
+    <a href="terravo-pricing.html">Pricing</a>
+    <a href="terravo-privacy.html">Privacy Policy</a>
+    <a href="terravo-terms.html" class="active">Terms of Service</a>
+    <a href="terravo-signin.html">Sign in</a>
+  </div>
+</nav>
+
+<div class="layout">
+  <aside class="toc">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list" id="tocList">
+      <li class="toc-item"><a href="#acceptance">1. Acceptance</a></li>
+      <li class="toc-item"><a href="#services">2. Our Services</a></li>
+      <li class="toc-item"><a href="#accounts">3. Accounts</a></li>
+      <li class="toc-item"><a href="#subscriptions">4. Subscriptions</a></li>
+      <li class="toc-item"><a href="#acceptable-use">5. Acceptable Use</a></li>
+      <li class="toc-item"><a href="#data">6. Your Data</a></li>
+      <li class="toc-item"><a href="#disclaimer">7. Disclaimer</a></li>
+      <li class="toc-item"><a href="#limitation">8. Limitation of Liability</a></li>
+      <li class="toc-item"><a href="#termination">9. Termination</a></li>
+      <li class="toc-item"><a href="#governing-law">10. Governing Law</a></li>
+      <li class="toc-item"><a href="#contact">11. Contact</a></li>
+    </ul>
+  </aside>
+
+  <div class="content">
+    <div class="doc-header">
+      <div class="doc-eyebrow">Legal</div>
+      <h1 class="doc-title">Terms of Service</h1>
+      <div class="doc-meta">
+        <span>📅 Effective: May 20, 2026</span>
+        <span>🔄 Last updated: May 20, 2026</span>
+        <span>🇨🇦 Governed by Ontario law</span>
+      </div>
+    </div>
+    <div class="doc-intro"><strong>Plain English summary:</strong> By using Terravo you agree to these terms. We provide property investment analysis tools for informational purposes only — not financial advice. Pay for your plan, don't abuse the platform, and we'll treat you and your data with respect. Full details below.</div>
+
+    <div class="section" id="acceptance">
+      <div class="section-num">Section 01</div>
+      <h2 class="section-title">Acceptance of Terms</h2>
+      <p>By accessing or using the Terravo platform ("Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, you may not access or use the Service.</p>
+      <p>These Terms apply to all users of the Service, including visitors, registered users, and paying subscribers. We reserve the right to update these Terms at any time. Continued use of the Service after changes constitutes acceptance of the revised Terms.</p>
+    </div>
+
+    <div class="section" id="services">
+      <div class="section-num">Section 02</div>
+      <h2 class="section-title">Our Services</h2>
+      <p>Terravo provides a software platform that analyses Canadian residential properties across three investment strategies: short-term rental (STR), long-term rental (LTR), and capital growth. Our analysis incorporates data from third-party sources and proprietary scoring models.</p>
+      <div class="warn-box">⚠️ <strong>Important:</strong> Terravo's analysis is for informational purposes only and does not constitute financial, investment, legal, or real estate advice. Always consult a licensed professional before making any investment decision.</div>
+      <p>We do not guarantee the accuracy, completeness, or timeliness of any data or scores provided. Property markets are inherently unpredictable and past performance does not indicate future results.</p>
+    </div>
+
+    <div class="section" id="accounts">
+      <div class="section-num">Section 03</div>
+      <h2 class="section-title">Accounts & Registration</h2>
+      <p>You must create an account to access the Service. You agree to provide accurate, current, and complete information during registration and to keep your account information updated.</p>
+      <ul>
+        <li>You are responsible for maintaining the confidentiality of your password.</li>
+        <li>You are responsible for all activity that occurs under your account.</li>
+        <li>You must notify us immediately of any unauthorised use of your account.</li>
+        <li>You may not share your account credentials with others.</li>
+        <li>Accounts are for individual use unless you have an Agency plan with team seats.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="subscriptions">
+      <div class="section-num">Section 04</div>
+      <h2 class="section-title">Subscriptions & Billing</h2>
+      <p>Terravo offers paid subscription plans (Starter, Pro, Agency). By subscribing, you authorise us to charge your payment method on a recurring basis until you cancel.</p>
+      <div class="highlight-box">💳 <strong>Billing cycle:</strong> Monthly plans renew on the same date each month. Annual plans renew yearly. You will receive a receipt by email for each charge.</div>
+      <ul>
+        <li><strong>Cancellation:</strong> You may cancel at any time from your account settings. Your access continues until the end of the current billing period.</li>
+        <li><strong>Refunds:</strong> We do not offer refunds for partial subscription periods. If you believe a charge was made in error, contact support within 14 days.</li>
+        <li><strong>Price changes:</strong> We will provide 30 days' notice of any price changes via email.</li>
+        <li><strong>Free trials:</strong> Where offered, free trials automatically convert to paid subscriptions unless cancelled before the trial ends.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="acceptable-use">
+      <div class="section-num">Section 05</div>
+      <h2 class="section-title">Acceptable Use</h2>
+      <p>You agree not to use the Service to:</p>
+      <ul>
+        <li>Scrape, crawl, or systematically extract data from the platform</li>
+        <li>Resell or redistribute Terravo analysis or reports without written permission</li>
+        <li>Reverse engineer, decompile, or disassemble any part of the Service</li>
+        <li>Use the Service for any unlawful purpose or in violation of any regulations</li>
+        <li>Attempt to gain unauthorised access to any part of the Service</li>
+        <li>Interfere with or disrupt the integrity or performance of the Service</li>
+      </ul>
+      <p>We reserve the right to suspend or terminate accounts that violate these terms without notice.</p>
+    </div>
+
+    <div class="section" id="data">
+      <div class="section-num">Section 06</div>
+      <h2 class="section-title">Your Data</h2>
+      <p>You retain ownership of any data you upload or input into the Service. By using the Service, you grant Terravo a limited, non-exclusive licence to process your data for the purpose of providing the Service.</p>
+      <p>We will not sell your personal data to third parties. Our full data practices are described in our <a href="terravo-privacy.html">Privacy Policy</a>, which forms part of these Terms.</p>
+    </div>
+
+    <div class="section" id="disclaimer">
+      <div class="section-num">Section 07</div>
+      <h2 class="section-title">Disclaimer of Warranties</h2>
+      <p>The Service is provided "as is" and "as available" without warranties of any kind, express or implied. Terravo does not warrant that the Service will be uninterrupted, error-free, or free of harmful components.</p>
+      <p>We specifically disclaim any warranty that our property scores or income projections are accurate or will be achieved. Market conditions, regulatory changes, and many other factors outside our control can affect actual outcomes.</p>
+    </div>
+
+    <div class="section" id="limitation">
+      <div class="section-num">Section 08</div>
+      <h2 class="section-title">Limitation of Liability</h2>
+      <p>To the maximum extent permitted by applicable law, Terravo and its officers, directors, employees, and agents shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of the Service.</p>
+      <p>Our total liability to you for any claims arising from these Terms or your use of the Service shall not exceed the amount you paid to us in the 12 months preceding the claim.</p>
+    </div>
+
+    <div class="section" id="termination">
+      <div class="section-num">Section 09</div>
+      <h2 class="section-title">Termination</h2>
+      <p>Either party may terminate the agreement at any time. You may close your account from your account settings. We may suspend or terminate your account if you violate these Terms.</p>
+      <p>Upon termination, your right to use the Service ceases immediately. We may retain certain data as required by law or for legitimate business purposes as described in our Privacy Policy.</p>
+    </div>
+
+    <div class="section" id="governing-law">
+      <div class="section-num">Section 10</div>
+      <h2 class="section-title">Governing Law</h2>
+      <p>These Terms are governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein, without regard to conflict of law principles. Any disputes shall be resolved in the courts of Ontario.</p>
+    </div>
+
+    <div class="section" id="contact">
+      <div class="section-num">Section 11</div>
+      <h2 class="section-title">Contact Us</h2>
+      <p>If you have questions about these Terms, please contact us:</p>
+      <div class="highlight-box">
+        <strong>Terravo Technologies Inc.</strong><br>
+        📧 legal@terravo.io<br>
+        📍 Ottawa, Ontario, Canada
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="terravo-homepage.html" class="footer-logo"><div class="logo-badge">T</div>Terravo</a>
+  <ul class="footer-links">
+    <li><a href="terravo-homepage.html">Product</a></li>
+    <li><a href="terravo-pricing.html">Pricing</a></li>
+    <li><a href="terravo-privacy.html">Privacy Policy</a></li>
+    <li><a href="terravo-terms.html" class="active">Terms of Service</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Terravo Technologies Inc. All rights reserved.</p>
+</footer>
+
+<script>
+// Highlight active TOC item on scroll
+const sections=document.querySelectorAll('.section');
+const links=document.querySelectorAll('.toc-item a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-110)current=s.id});
+  links.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+current)});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terravo — Verify Your Email</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0A0E1A;--ink2:#1C2340;--lime:#C8F53C;--lime2:#A8D820;--teal:#3DD9C5;--slate:#6B7A99;--mist:#F0F2F8;--white:#FFFFFF;--border:#E2E6F0}
+html,body{min-height:100%;font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--white)}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(200,245,60,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,245,60,0.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.glow{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(200,245,60,0.07) 0%,transparent 55%);pointer-events:none;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:64px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-badge{width:26px;height:26px;border-radius:6px;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--white)}
+.center{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px 40px;text-align:center}
+
+/* pending state */
+.pending-state,.verified-state,.expired-state{max-width:480px;width:100%;animation:fadeUp 0.5s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.verified-state,.expired-state{display:none}
+
+/* envelope animation */
+.envelope-wrap{position:relative;margin:0 auto 28px;width:80px;height:80px}
+.envelope{font-size:52px;display:block;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.env-dot{position:absolute;top:6px;right:6px;width:14px;height:14px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+
+.state-eyebrow{font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--lime);margin-bottom:12px}
+.state-title{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;color:var(--white);line-height:1.15;margin-bottom:12px}
+.state-sub{font-size:0.9rem;color:rgba(255,255,255,0.5);line-height:1.65;margin-bottom:28px}
+.state-email{font-weight:600;color:var(--white)}
+
+/* code input */
+.code-label{font-size:0.8rem;font-weight:500;color:rgba(255,255,255,0.6);margin-bottom:12px}
+.code-inputs{display:flex;gap:10px;justify-content:center;margin-bottom:20px}
+.code-digit{width:52px;height:60px;border-radius:10px;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.12);font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--white);text-align:center;outline:none;transition:border-color 0.2s,background 0.2s;-webkit-appearance:none}
+.code-digit:focus{border-color:var(--lime);background:rgba(200,245,60,0.06)}
+.code-digit.filled{border-color:rgba(255,255,255,0.3)}
+.code-error{font-size:0.78rem;color:#F87171;margin-bottom:16px;display:none}
+.code-error.show{display:block}
+
+.btn-lime{background:var(--lime);color:var(--ink);border:none;border-radius:10px;padding:14px 28px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;text-decoration:none;width:100%;justify-content:center;margin-bottom:14px}
+.btn-lime:hover{background:var(--lime2)}
+.btn-ghost-white{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.7);border-radius:10px;padding:13px 28px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;text-decoration:none;width:100%;justify-content:center;margin-bottom:20px}
+.btn-ghost-white:hover{background:rgba(255,255,255,0.12);color:var(--white)}
+
+.helper-note{font-size:0.78rem;color:rgba(255,255,255,0.3);line-height:1.5;margin-top:8px}
+.resend-row{margin-top:4px}
+.resend-btn{background:none;border:none;color:rgba(255,255,255,0.4);font-family:'DM Sans',sans-serif;font-size:0.82rem;cursor:pointer;text-decoration:underline;text-underline-offset:2px;transition:color 0.2s}
+.resend-btn:hover{color:rgba(255,255,255,0.8)}
+
+/* verified state */
+.check-circle{width:72px;height:72px;border-radius:50%;background:rgba(200,245,60,0.12);border:2px solid rgba(200,245,60,0.3);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 24px;animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both}
+@keyframes popIn{from{transform:scale(0.5);opacity:0}to{transform:scale(1);opacity:1}}
+.verified-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(200,245,60,0.1);border:1px solid rgba(200,245,60,0.2);border-radius:20px;padding:4px 12px;font-size:0.72rem;font-weight:600;color:var(--lime);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:20px}
+/* expired state */
+.x-circle{width:72px;height:72px;border-radius:50%;background:rgba(239,68,68,0.1);border:2px solid rgba(239,68,68,0.25);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 24px}
+.btn-outline-white{background:none;border:1.5px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);border-radius:10px;padding:13px 28px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;text-decoration:none;width:100%;justify-content:center}
+.btn-outline-white:hover{border-color:rgba(255,255,255,0.35);color:var(--white)}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<nav>
+  <a href="terravo-homepage.html" class="nav-logo"><div class="logo-badge">T</div><span class="logo-text">Terravo</span></a>
+  <a href="terravo-signin.html" style="font-size:0.875rem;color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='rgba(255,255,255,0.8)'" onmouseout="this.style.color='rgba(255,255,255,0.45)'">Sign in →</a>
+</nav>
+<div class="center">
+
+  <!-- PENDING STATE -->
+  <div class="pending-state" id="pendingState">
+    <div class="envelope-wrap"><span class="envelope">📧</span><div class="env-dot"></div></div>
+    <div class="state-eyebrow">One last step</div>
+    <h1 class="state-title">Verify your email address</h1>
+    <p class="state-sub">We sent a 6-digit code to <span class="state-email">john.doe@email.com</span>. Enter it below to activate your account.</p>
+    <div class="code-label">Enter your 6-digit code</div>
+    <div class="code-inputs" id="codeInputs">
+      <input class="code-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+      <input class="code-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+      <input class="code-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+      <input class="code-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+      <input class="code-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+      <input class="code-digit" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]">
+    </div>
+    <div class="code-error" id="codeError">That code doesn't look right. Please try again.</div>
+    <button class="btn-lime" id="verifyBtn" onclick="verifyCode()">
+      Verify email
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+    <div class="helper-note">Didn't get a code? Check your spam folder.</div>
+    <div class="resend-row"><button class="resend-btn" onclick="resend()">Resend code</button></div>
+  </div>
+
+  <!-- VERIFIED STATE -->
+  <div class="verified-state" id="verifiedState">
+    <div class="check-circle">✓</div>
+    <div class="verified-badge">✓ Email verified</div>
+    <div class="state-eyebrow">You're all set</div>
+    <h1 class="state-title">Email confirmed!</h1>
+    <p class="state-sub">Your Terravo account is now active. Head to your dashboard to run your first property analysis.</p>
+    <a href="terravo-dashboard.html" class="btn-lime">Go to my dashboard →</a>
+    <div class="helper-note">You'll be redirected automatically in <span id="countdown">5</span>s</div>
+  </div>
+
+  <!-- EXPIRED STATE -->
+  <div class="expired-state" id="expiredState">
+    <div class="x-circle">⏱️</div>
+    <div class="state-eyebrow">Link expired</div>
+    <h1 class="state-title">This link has expired</h1>
+    <p class="state-sub">Verification links are valid for 24 hours. Request a new one and check your inbox again.</p>
+    <button class="btn-lime" onclick="showPending()">Send a new code</button>
+    <a href="terravo-signin.html" class="btn-outline-white">Back to sign in</a>
+  </div>
+
+</div>
+<script>
+// Wire up digit inputs — auto-advance, backspace, paste
+const digits = document.querySelectorAll('.code-digit');
+digits.forEach((d,i)=>{
+  d.addEventListener('input',e=>{
+    const v=e.target.value.replace(/\D/g,'');
+    e.target.value=v.slice(-1);
+    e.target.classList.toggle('filled',!!v);
+    if(v&&i<digits.length-1)digits[i+1].focus();
+    checkComplete();
+  });
+  d.addEventListener('keydown',e=>{
+    if(e.key==='Backspace'&&!d.value&&i>0)digits[i-1].focus();
+  });
+  d.addEventListener('paste',e=>{
+    const text=e.clipboardData.getData('text').replace(/\D/g,'').slice(0,6);
+    if(text){text.split('').forEach((c,j)=>{if(digits[j]){digits[j].value=c;digits[j].classList.add('filled')}});digits[Math.min(text.length,5)].focus();checkComplete();}
+    e.preventDefault();
+  });
+});
+function checkComplete(){
+  const full=[...digits].every(d=>d.value);
+  document.getElementById('verifyBtn').style.opacity=full?'1':'0.6';
+}
+function verifyCode(){
+  const code=[...digits].map(d=>d.value).join('');
+  if(code.length<6){document.getElementById('codeError').classList.add('show');return;}
+  document.getElementById('codeError').classList.remove('show');
+  // Demo: any 6 digits works
+  showVerified();
+}
+function showVerified(){
+  document.getElementById('pendingState').style.display='none';
+  document.getElementById('verifiedState').style.display='block';
+  let t=5;
+  const cd=document.getElementById('countdown');
+  const iv=setInterval(()=>{t--;cd.textContent=t;if(t<=0){clearInterval(iv);window.location='terravo-dashboard.html';}},1000);
+}
+function showPending(){
+  document.getElementById('expiredState').style.display='none';
+  document.getElementById('pendingState').style.display='block';
+  digits.forEach(d=>{d.value='';d.classList.remove('filled')});
+}
+function resend(){
+  const btn=document.querySelector('.resend-btn');
+  btn.textContent='Code sent!';btn.style.color='var(--lime)';
+  setTimeout(()=>{btn.textContent='Resend code';btn.style.color=''},2500);
+}
+// Demo: show expired state via URL ?expired=1
+if(location.search.includes('expired=1')){
+  document.getElementById('pendingState').style.display='none';
+  document.getElementById('expiredState').style.display='block';
+}
+document.getElementById('verifyBtn').style.opacity='0.6';
+</script>
+</body>
+</html>

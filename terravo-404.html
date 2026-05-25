@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terravo — Page not found</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0A0E1A;--ink2:#1C2340;--lime:#C8F53C;--lime2:#A8D820;--teal:#3DD9C5;--blue:#5B8BF5;--slate:#6B7A99;--mist:#F0F2F8;--white:#FFFFFF;--border:#E2E6F0}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--white);overflow:hidden}
+
+/* Grid bg */
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(200,245,60,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,245,60,0.04) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0}
+
+/* Glow orbs */
+.glow1{position:fixed;top:-120px;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(200,245,60,0.07) 0%,transparent 55%);pointer-events:none;z-index:0}
+.glow2{position:fixed;bottom:-200px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(61,217,197,0.05) 0%,transparent 55%);pointer-events:none;z-index:0}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:64px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo-badge{width:26px;height:26px;border-radius:6px;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+
+/* Center content */
+.center{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 40px}
+
+/* 404 number */
+.four-oh-four{position:relative;margin-bottom:8px}
+.giant-num{font-family:'Syne',sans-serif;font-size:clamp(120px,20vw,200px);font-weight:800;line-height:0.85;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,0.08);letter-spacing:-0.02em;user-select:none;position:relative}
+.giant-num::after{content:'404';position:absolute;inset:0;-webkit-text-stroke:0;color:transparent;background:linear-gradient(180deg,rgba(200,245,60,0.15) 0%,rgba(200,245,60,0.02) 100%);-webkit-background-clip:text;background-clip:text}
+
+/* House icon */
+.house-wrap{margin-bottom:28px;position:relative}
+.house-icon{font-size:64px;display:block;animation:float 3.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.house-shadow{width:60px;height:10px;background:rgba(255,255,255,0.06);border-radius:50%;margin:8px auto 0;animation:shadow 3.5s ease-in-out infinite}
+@keyframes shadow{0%,100%{transform:scaleX(1);opacity:0.4}50%{transform:scaleX(0.7);opacity:0.2}}
+
+.error-eyebrow{font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--lime);margin-bottom:12px}
+.error-title{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;color:var(--white);margin-bottom:12px;line-height:1.15}
+.error-sub{font-size:0.95rem;color:rgba(255,255,255,0.45);max-width:460px;line-height:1.6;margin-bottom:40px}
+
+/* Buttons */
+.error-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:60px}
+.btn-lime{font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;background:var(--lime);color:var(--ink);border:none;border-radius:9px;padding:12px 24px;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.btn-lime:hover{background:var(--lime2);transform:translateY(-2px)}
+.btn-ghost{font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.12);border-radius:9px;padding:12px 24px;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.btn-ghost:hover{background:rgba(255,255,255,0.12);color:var(--white);border-color:rgba(255,255,255,0.25)}
+
+/* Quick links */
+.quick-links-label{font-size:0.68rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:16px}
+.quick-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.quick-link{font-size:0.82rem;color:rgba(255,255,255,0.4);text-decoration:none;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:8px 14px;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.quick-link:hover{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.2)}
+
+/* Search bar */
+.error-search{display:flex;gap:0;margin-bottom:48px;max-width:440px;width:100%}
+.error-search-input{flex:1;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.12);border-right:none;border-radius:10px 0 0 10px;padding:12px 16px;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--white);outline:none;transition:border-color 0.2s}
+.error-search-input::placeholder{color:rgba(255,255,255,0.3)}
+.error-search-input:focus{border-color:rgba(200,245,60,0.5)}
+.error-search-btn{background:var(--lime);color:var(--ink);border:none;border-radius:0 10px 10px 0;padding:12px 18px;font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:600;cursor:pointer;transition:background 0.2s;white-space:nowrap}
+.error-search-btn:hover{background:var(--lime2)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fu1{animation:fadeUp 0.5s 0.05s ease both}
+.fu2{animation:fadeUp 0.5s 0.15s ease both}
+.fu3{animation:fadeUp 0.5s 0.25s ease both}
+.fu4{animation:fadeUp 0.5s 0.35s ease both}
+.fu5{animation:fadeUp 0.5s 0.45s ease both}
+</style>
+</head>
+<body>
+<div class="glow1"></div>
+<div class="glow2"></div>
+
+<nav>
+  <a href="terravo-homepage.html" class="nav-logo"><div class="logo-badge">T</div>Terravo</a>
+  <a href="terravo-signin.html" style="font-size:0.875rem;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='rgba(255,255,255,0.9)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Sign in →</a>
+</nav>
+
+<div class="center">
+  <div class="giant-num fu1">404</div>
+
+  <div class="house-wrap fu2">
+    <span class="house-icon">🏚️</span>
+    <div class="house-shadow"></div>
+  </div>
+
+  <div class="error-eyebrow fu2">Lost in the property market</div>
+  <h1 class="error-title fu3">We couldn't find<br>this address.</h1>
+  <p class="error-sub fu3">The page you're looking for has moved, been deleted, or never existed. Let's get you back on the market.</p>
+
+  <div class="error-search fu4">
+    <input class="error-search-input" type="text" placeholder="Try analysing a real property address…" id="searchInput" onkeydown="if(event.key==='Enter')doSearch()">
+    <button class="error-search-btn" onclick="doSearch()">Analyse →</button>
+  </div>
+
+  <div class="error-btns fu4">
+    <a href="terravo-homepage.html" class="btn-lime">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Back to home
+    </a>
+    <a href="terravo-dashboard.html" class="btn-ghost">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Search properties
+    </a>
+  </div>
+
+  <div class="quick-links-label fu5">Quick links</div>
+  <div class="quick-links fu5">
+    <a href="terravo-dashboard.html" class="quick-link">🔍 Analyse a property</a>
+    <a href="terravo-portfolio.html" class="quick-link">🏠 My portfolio</a>
+    <a href="terravo-pricing.html" class="quick-link">💳 Pricing</a>
+    <a href="terravo-signin.html" class="quick-link">👤 Sign in</a>
+    <a href="terravo-privacy.html" class="quick-link">🔒 Privacy</a>
+    <a href="terravo-terms.html" class="quick-link">📋 Terms</a>
+  </div>
+</div>
+
+<script>
+function doSearch() {
+  const v = document.getElementById('searchInput').value.trim();
+  if (v) window.location = 'terravo-report.html';
+}
+</script>
+</body>
+</html>

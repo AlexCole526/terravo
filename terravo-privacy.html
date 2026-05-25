@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terravo — Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0A0E1A;--ink2:#1C2340;--lime:#C8F53C;--lime2:#A8D820;--slate:#6B7A99;--mist:#F0F2F8;--white:#FFFFFF;--border:#E2E6F0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--ink)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:66px;background:rgba(255,255,255,0.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo-badge{width:26px;height:26px;border-radius:6px;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.nav-links{display:flex;gap:20px;align-items:center}
+.nav-links a{font-size:0.875rem;color:var(--slate);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);font-weight:500}
+
+.layout{display:grid;grid-template-columns:240px 1fr;gap:0;max-width:1100px;margin:0 auto;padding:100px 5vw 80px;align-items:start}
+
+/* TOC */
+.toc{position:sticky;top:90px}
+.toc-title{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate);margin-bottom:12px}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:4px}
+.toc-item a{font-size:0.82rem;color:var(--slate);text-decoration:none;display:block;padding:5px 10px;border-radius:6px;border-left:2px solid transparent;transition:all 0.15s;line-height:1.4}
+.toc-item a:hover{color:var(--ink);background:var(--mist)}
+.toc-item a.active{color:var(--ink);font-weight:500;border-left-color:var(--lime2);background:rgba(200,245,60,0.08)}
+
+/* Content */
+.content{padding-left:48px;border-left:1px solid var(--border)}
+.doc-header{margin-bottom:48px}
+.doc-eyebrow{font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--slate);margin-bottom:10px}
+.doc-title{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--ink);margin-bottom:12px;line-height:1.1}
+.doc-meta{font-size:0.84rem;color:var(--slate);display:flex;gap:20px;flex-wrap:wrap}
+.doc-meta span{display:flex;align-items:center;gap:5px}
+
+.doc-intro{background:var(--mist);border-radius:12px;padding:20px 22px;margin-bottom:40px;font-size:0.875rem;color:var(--slate);line-height:1.65;border-left:3px solid var(--lime2)}
+.doc-intro strong{color:var(--ink)}
+
+.section{margin-bottom:48px;scroll-margin-top:90px}
+.section-num{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate);margin-bottom:6px}
+.section-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;color:var(--ink);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.section p{font-size:0.9rem;color:#374151;line-height:1.75;margin-bottom:14px}
+.section p:last-child{margin-bottom:0}
+.section ul,.section ol{padding-left:20px;margin-bottom:14px}
+.section li{font-size:0.9rem;color:#374151;line-height:1.7;margin-bottom:6px}
+.section a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.section h3{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;color:var(--ink);margin:20px 0 8px}
+
+.highlight-box{background:rgba(200,245,60,0.08);border:1px solid rgba(200,245,60,0.2);border-radius:10px;padding:16px 18px;margin:16px 0;font-size:0.875rem;color:var(--ink2);line-height:1.6}
+.highlight-box strong{color:var(--ink)}
+.info-box{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:16px 18px;margin:16px 0;font-size:0.875rem;color:#1E40AF;line-height:1.6}
+.info-box strong{color:#1E3A8A}
+.warn-box{background:#FFF7ED;border:1px solid #FDE68A;border-radius:10px;padding:16px 18px;margin:16px 0;font-size:0.875rem;color:#92400E;line-height:1.6}
+
+/* Data table */
+.data-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.84rem}
+.data-table th{background:var(--mist);padding:10px 14px;text-align:left;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--slate);border-bottom:2px solid var(--border)}
+.data-table td{padding:10px 14px;border-bottom:1px solid var(--mist);color:#374151;vertical-align:top;line-height:1.5}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:var(--mist)}
+
+/* Rights cards */
+.rights-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.right-card{background:var(--mist);border-radius:10px;padding:14px 16px;border:1px solid var(--border)}
+.right-card-icon{font-size:18px;margin-bottom:6px}
+.right-card-title{font-size:0.84rem;font-weight:600;color:var(--ink);margin-bottom:4px}
+.right-card-desc{font-size:0.78rem;color:var(--slate);line-height:1.4}
+
+footer{background:var(--ink);padding:40px 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;border-top:1px solid rgba(255,255,255,0.06)}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--white);display:flex;align-items:center;gap:8px;text-decoration:none}
+.footer-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap}
+.footer-links a{font-size:0.84rem;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover,.footer-links a.active{color:rgba(255,255,255,0.8)}
+.footer-copy{font-size:0.78rem;color:rgba(255,255,255,0.2);width:100%;text-align:center;margin-top:10px}
+
+@media(max-width:800px){.layout{grid-template-columns:1fr;padding:90px 20px 60px}.toc{display:none}.content{padding-left:0;border-left:none}.rights-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="terravo-homepage.html" class="nav-logo"><div class="logo-badge">T</div>Terravo</a>
+  <div class="nav-links">
+    <a href="terravo-pricing.html">Pricing</a>
+    <a href="terravo-privacy.html" class="active">Privacy Policy</a>
+    <a href="terravo-terms.html">Terms of Service</a>
+    <a href="terravo-signin.html">Sign in</a>
+  </div>
+</nav>
+
+<div class="layout">
+  <aside class="toc">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li class="toc-item"><a href="#overview">1. Overview</a></li>
+      <li class="toc-item"><a href="#collection">2. Data We Collect</a></li>
+      <li class="toc-item"><a href="#how-we-use">3. How We Use It</a></li>
+      <li class="toc-item"><a href="#sharing">4. Sharing & Disclosure</a></li>
+      <li class="toc-item"><a href="#cookies">5. Cookies</a></li>
+      <li class="toc-item"><a href="#retention">6. Data Retention</a></li>
+      <li class="toc-item"><a href="#security">7. Security</a></li>
+      <li class="toc-item"><a href="#rights">8. Your Rights</a></li>
+      <li class="toc-item"><a href="#children">9. Children's Privacy</a></li>
+      <li class="toc-item"><a href="#transfers">10. International Transfers</a></li>
+      <li class="toc-item"><a href="#changes">11. Policy Changes</a></li>
+      <li class="toc-item"><a href="#contact">12. Contact Us</a></li>
+    </ul>
+  </aside>
+
+  <div class="content">
+    <div class="doc-header">
+      <div class="doc-eyebrow">Legal</div>
+      <h1 class="doc-title">Privacy Policy</h1>
+      <div class="doc-meta">
+        <span>📅 Effective: May 20, 2026</span>
+        <span>🔄 Last updated: May 20, 2026</span>
+        <span>🇨🇦 PIPEDA compliant</span>
+      </div>
+    </div>
+
+    <div class="doc-intro">
+      <strong>Plain English summary:</strong> We collect only what we need to run the service — your account details, the addresses you search, and basic usage data. We do not sell your data. Ever. You can request, correct, or delete your data at any time by emailing <a href="mailto:privacy@terravo.io">privacy@terravo.io</a>.
+    </div>
+
+    <div class="section" id="overview">
+      <div class="section-num">Section 01</div>
+      <h2 class="section-title">Overview</h2>
+      <p>Terravo Technologies Inc. ("Terravo", "we", "us", "our") is committed to protecting your personal information. This Privacy Policy describes how we collect, use, store, and disclose information when you use the Terravo platform ("Service").</p>
+      <p>This policy applies to all users of terravo.io and related services. By using the Service, you consent to the practices described in this policy. This policy is compliant with Canada's <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA) and applicable provincial privacy laws.</p>
+      <div class="info-box">
+        <strong>Our core privacy principles:</strong> We collect the minimum data necessary. We are transparent about how we use it. We never sell it. We give you control over it.
+      </div>
+    </div>
+
+    <div class="section" id="collection">
+      <div class="section-num">Section 02</div>
+      <h2 class="section-title">Data We Collect</h2>
+      <p>We collect information in three ways: information you provide directly, information collected automatically, and information from third parties.</p>
+
+      <h3>Information you provide</h3>
+      <table class="data-table">
+        <thead><tr><th>Data type</th><th>Examples</th><th>Why we collect it</th></tr></thead>
+        <tbody>
+          <tr><td>Account details</td><td>Name, email, password</td><td>To create and manage your account</td></tr>
+          <tr><td>Profile information</td><td>City, investor type, phone</td><td>To personalise your experience</td></tr>
+          <tr><td>Payment information</td><td>Card details (processed by Stripe)</td><td>To process subscription payments</td></tr>
+          <tr><td>Property searches</td><td>Addresses you analyse</td><td>To deliver analysis and your portfolio history</td></tr>
+          <tr><td>Communications</td><td>Support emails, feedback</td><td>To respond to your enquiries</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Information collected automatically</h3>
+      <table class="data-table">
+        <thead><tr><th>Data type</th><th>Examples</th><th>Why we collect it</th></tr></thead>
+        <tbody>
+          <tr><td>Usage data</td><td>Pages visited, features used, search history</td><td>To improve the Service and fix bugs</td></tr>
+          <tr><td>Device information</td><td>Browser type, OS, screen size</td><td>To ensure compatibility</td></tr>
+          <tr><td>Log data</td><td>IP address, timestamps, error logs</td><td>For security and debugging</td></tr>
+          <tr><td>Cookies</td><td>Session tokens, preferences</td><td>To keep you signed in and remember settings</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Information from third parties</h3>
+      <p>If you sign in via Google or Apple, we receive basic profile information (name, email, profile photo) from those providers, subject to their own privacy policies. We do not receive your passwords from these providers.</p>
+    </div>
+
+    <div class="section" id="how-we-use">
+      <div class="section-num">Section 03</div>
+      <h2 class="section-title">How We Use Your Data</h2>
+      <p>We use the information we collect to:</p>
+      <ul>
+        <li>Provide, operate, and improve the Terravo Service</li>
+        <li>Create and manage your account</li>
+        <li>Process payments and manage subscriptions</li>
+        <li>Deliver property analysis reports and portfolio tracking</li>
+        <li>Send transactional emails (receipts, alerts, password resets)</li>
+        <li>Send product updates and marketing emails — only with your consent, which you can withdraw at any time</li>
+        <li>Detect and prevent fraud, abuse, and security incidents</li>
+        <li>Comply with legal obligations</li>
+        <li>Analyse aggregate, anonymised usage trends to improve the product</li>
+      </ul>
+      <div class="highlight-box">
+        <strong>We never use your data to:</strong> sell to third parties, build advertising profiles, train AI models without consent, or make automated decisions that have legal effects on you.
+      </div>
+    </div>
+
+    <div class="section" id="sharing">
+      <div class="section-num">Section 04</div>
+      <h2 class="section-title">Sharing & Disclosure</h2>
+      <p>We do not sell, rent, or trade your personal information. We share data only in the following limited circumstances:</p>
+      <ul>
+        <li><strong>Service providers:</strong> We use trusted third-party providers to operate the Service (e.g., Supabase for database hosting, Stripe for payments, Resend for transactional email). These providers process data only on our behalf and under strict data processing agreements.</li>
+        <li><strong>Legal requirements:</strong> We may disclose data if required by law, court order, or regulatory authority.</li>
+        <li><strong>Business transfers:</strong> If Terravo is acquired or merges with another company, your data may transfer to the new entity. We will notify you before this occurs.</li>
+        <li><strong>With your consent:</strong> We will share data with third parties only if you explicitly authorise it.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="cookies">
+      <div class="section-num">Section 05</div>
+      <h2 class="section-title">Cookies & Tracking</h2>
+      <p>We use cookies and similar technologies to operate and improve the Service. Here's what we use:</p>
+      <table class="data-table">
+        <thead><tr><th>Cookie type</th><th>Purpose</th><th>Duration</th></tr></thead>
+        <tbody>
+          <tr><td>Essential</td><td>Session management, authentication, security</td><td>Session / 30 days</td></tr>
+          <tr><td>Preference</td><td>Remembering your settings and UI preferences</td><td>1 year</td></tr>
+          <tr><td>Analytics</td><td>Anonymised usage statistics (no cross-site tracking)</td><td>90 days</td></tr>
+        </tbody>
+      </table>
+      <p>We do not use third-party advertising cookies or cross-site tracking. You can manage cookie preferences in your browser settings. Disabling essential cookies may affect Service functionality.</p>
+    </div>
+
+    <div class="section" id="retention">
+      <div class="section-num">Section 06</div>
+      <h2 class="section-title">Data Retention</h2>
+      <p>We retain your data for as long as your account is active or as needed to provide the Service. Specifically:</p>
+      <ul>
+        <li><strong>Account data:</strong> Retained while your account is active. Deleted within 90 days of account closure upon request.</li>
+        <li><strong>Property search history:</strong> Retained for the life of your account to power your portfolio history. You can delete individual entries at any time.</li>
+        <li><strong>Payment records:</strong> Retained for 7 years as required by Canadian tax law.</li>
+        <li><strong>Log data:</strong> Retained for 90 days for security and debugging purposes.</li>
+        <li><strong>Anonymised analytics:</strong> May be retained indefinitely as they cannot be linked to you.</li>
+      </ul>
+    </div>
+
+    <div class="section" id="security">
+      <div class="section-num">Section 07</div>
+      <h2 class="section-title">Security</h2>
+      <p>We take data security seriously and implement appropriate technical and organisational measures to protect your information, including:</p>
+      <ul>
+        <li>All data transmitted over TLS/HTTPS encryption</li>
+        <li>Passwords hashed using bcrypt — we never store plain-text passwords</li>
+        <li>Database access restricted by role-based permissions</li>
+        <li>Payment card data handled exclusively by Stripe — we never store raw card numbers</li>
+        <li>Regular security reviews and dependency updates</li>
+        <li>Optional two-factor authentication for all accounts</li>
+      </ul>
+      <div class="warn-box">⚠️ No method of transmission over the internet is 100% secure. While we use industry-standard protections, we cannot guarantee absolute security. If you suspect unauthorised access, contact us immediately at <a href="mailto:security@terravo.io" style="color:#92400E">security@terravo.io</a>.</div>
+    </div>
+
+    <div class="section" id="rights">
+      <div class="section-num">Section 08</div>
+      <h2 class="section-title">Your Rights</h2>
+      <p>Under PIPEDA and applicable provincial law, you have the following rights regarding your personal information:</p>
+      <div class="rights-grid">
+        <div class="right-card">
+          <div class="right-card-icon">👁️</div>
+          <div class="right-card-title">Right to access</div>
+          <div class="right-card-desc">Request a copy of all personal data we hold about you.</div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">✏️</div>
+          <div class="right-card-title">Right to correct</div>
+          <div class="right-card-desc">Update inaccurate or incomplete personal information.</div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">🗑️</div>
+          <div class="right-card-title">Right to delete</div>
+          <div class="right-card-desc">Request deletion of your account and personal data.</div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">📦</div>
+          <div class="right-card-title">Right to portability</div>
+          <div class="right-card-desc">Export your data in a machine-readable format.</div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">🚫</div>
+          <div class="right-card-title">Right to withdraw consent</div>
+          <div class="right-card-desc">Opt out of marketing emails at any time via unsubscribe link.</div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">📋</div>
+          <div class="right-card-title">Right to complain</div>
+          <div class="right-card-desc">Lodge a complaint with the Office of the Privacy Commissioner of Canada.</div>
+        </div>
+      </div>
+      <p>To exercise any of these rights, email us at <a href="mailto:privacy@terravo.io">privacy@terravo.io</a>. We will respond within 30 days.</p>
+    </div>
+
+    <div class="section" id="children">
+      <div class="section-num">Section 09</div>
+      <h2 class="section-title">Children's Privacy</h2>
+      <p>The Service is not directed at individuals under the age of 18. We do not knowingly collect personal information from children. If you believe a minor has provided us with personal information, please contact us and we will delete it promptly.</p>
+    </div>
+
+    <div class="section" id="transfers">
+      <div class="section-num">Section 10</div>
+      <h2 class="section-title">International Data Transfers</h2>
+      <p>Terravo is based in Canada. Some of our service providers (such as Stripe and Supabase) may process data in the United States or other jurisdictions. Where this occurs, we ensure appropriate safeguards are in place, including data processing agreements that require equivalent privacy protections.</p>
+      <p>By using the Service, you consent to your data being processed in Canada and, where necessary, in other jurisdictions as described above.</p>
+    </div>
+
+    <div class="section" id="changes">
+      <div class="section-num">Section 11</div>
+      <h2 class="section-title">Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. When we make material changes, we will notify you by email and update the "Last updated" date at the top of this page. Your continued use of the Service after the effective date constitutes acceptance of the revised policy.</p>
+      <p>We encourage you to review this policy periodically to stay informed about how we protect your data.</p>
+    </div>
+
+    <div class="section" id="contact">
+      <div class="section-num">Section 12</div>
+      <h2 class="section-title">Contact Us</h2>
+      <p>If you have any questions, concerns, or requests regarding this Privacy Policy or how we handle your personal information, please contact our Privacy Officer:</p>
+      <div class="highlight-box">
+        <strong>Terravo Technologies Inc. — Privacy Officer</strong><br>
+        📧 privacy@terravo.io<br>
+        📍 Ottawa, Ontario, Canada<br><br>
+        For security concerns: security@terravo.io<br>
+        For legal enquiries: legal@terravo.io
+      </div>
+      <p>You also have the right to lodge a complaint with the <a href="https://www.priv.gc.ca" target="_blank">Office of the Privacy Commissioner of Canada</a> if you believe your privacy rights have been violated.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="terravo-homepage.html" class="footer-logo"><div class="logo-badge">T</div>Terravo</a>
+  <ul class="footer-links">
+    <li><a href="terravo-homepage.html">Product</a></li>
+    <li><a href="terravo-pricing.html">Pricing</a></li>
+    <li><a href="terravo-privacy.html" class="active">Privacy Policy</a></li>
+    <li><a href="terravo-terms.html">Terms of Service</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Terravo Technologies Inc. All rights reserved.</p>
+</footer>
+
+<script>
+const sections = document.querySelectorAll('.section');
+const links = document.querySelectorAll('.toc-item a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 110) current = s.id; });
+  links.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+});
+</script>
+</body>
+</html>

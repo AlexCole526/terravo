@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terravo — Pricing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0A0E1A;--ink2:#1C2340;--lime:#C8F53C;--lime2:#A8D820;
+  --teal:#3DD9C5;--blue:#5B8BF5;--slate:#6B7A99;--mist:#F0F2F8;
+  --white:#FFFFFF;--border:#E2E6F0;--red:#EF4444;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:68px;background:rgba(255,255,255,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo-badge{width:28px;height:28px;border-radius:6px;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;font-size:0.875rem;font-weight:500;color:var(--slate);transition:color 0.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--ink)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.btn-ghost{font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:500;color:var(--ink);background:none;border:none;cursor:pointer;padding:8px 16px;text-decoration:none}
+.btn-primary{font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:500;background:var(--ink);color:var(--white);border:none;border-radius:8px;padding:10px 22px;cursor:pointer;transition:background 0.2s,transform 0.15s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:var(--ink2);transform:translateY(-1px)}
+.btn-lime{font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:500;background:var(--lime);color:var(--ink);border:none;border-radius:8px;padding:10px 22px;cursor:pointer;transition:background 0.2s;text-decoration:none;display:inline-block}
+.btn-lime:hover{background:var(--lime2)}
+
+/* HERO */
+.pricing-hero{background:var(--ink);padding:130px 5vw 80px;text-align:center;position:relative;overflow:hidden}
+.pricing-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(200,245,60,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,245,60,0.04) 1px,transparent 1px);background-size:40px 40px}
+.pricing-hero::after{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(200,245,60,0.08) 0%,transparent 55%);pointer-events:none}
+.hero-inner{position:relative;z-index:1}
+.hero-eyebrow{font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(200,245,60,0.7);margin-bottom:16px}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:16px}
+.hero-title em{color:var(--lime);font-style:normal}
+.hero-sub{font-size:1rem;color:rgba(255,255,255,0.5);max-width:520px;margin:0 auto 36px;line-height:1.6}
+
+/* BILLING TOGGLE */
+.billing-toggle{display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:40px;padding:8px 20px;margin-bottom:0}
+.bill-label{font-size:0.875rem;color:rgba(255,255,255,0.4);cursor:pointer;transition:color 0.2s;user-select:none}
+.bill-label.active{color:var(--white);font-weight:500}
+.toggle-track{width:44px;height:24px;background:rgba(255,255,255,0.15);border-radius:12px;cursor:pointer;position:relative;transition:background 0.2s}
+.toggle-track.on{background:var(--lime)}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--white);transition:transform 0.22s cubic-bezier(0.4,0,0.2,1)}
+.toggle-track.on .toggle-thumb{transform:translateX(20px)}
+.save-pill{background:rgba(200,245,60,0.2);color:var(--lime);font-size:0.68rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+
+/* PLANS GRID */
+.plans-section{background:var(--mist);padding:60px 5vw 80px}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1100px;margin:0 auto}
+
+.plan-card{background:var(--white);border-radius:18px;border:2px solid var(--border);padding:32px;display:flex;flex-direction:column;transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s;position:relative;overflow:hidden}
+.plan-card:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,0.08)}
+.plan-card.featured{border-color:var(--lime2);background:var(--ink)}
+.plan-card.featured:hover{box-shadow:0 20px 48px rgba(0,0,0,0.25)}
+
+.featured-glow{position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(200,245,60,0.12) 0%,transparent 60%);pointer-events:none}
+
+.plan-badge-wrap{margin-bottom:14px;min-height:22px}
+.plan-badge{display:inline-flex;align-items:center;gap:5px;font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px}
+.plan-badge.pop{background:rgba(200,245,60,0.18);color:#5A7A00}
+.plan-badge.feat{background:rgba(200,245,60,0.15);color:var(--lime)}
+
+.plan-name{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--ink);margin-bottom:4px}
+.plan-card.featured .plan-name{color:var(--white)}
+.plan-desc{font-size:0.84rem;color:var(--slate);margin-bottom:24px;line-height:1.5}
+.plan-card.featured .plan-desc{color:rgba(255,255,255,0.45)}
+
+.plan-price{margin-bottom:8px;display:flex;align-items:baseline;gap:4px}
+.price-amount{font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;color:var(--ink);line-height:1;transition:all 0.3s}
+.plan-card.featured .price-amount{color:var(--lime)}
+.price-period{font-size:0.875rem;color:var(--slate)}
+.plan-card.featured .price-period{color:rgba(255,255,255,0.4)}
+.price-annual-note{font-size:0.75rem;color:var(--slate);margin-bottom:24px;min-height:18px}
+.plan-card.featured .price-annual-note{color:rgba(255,255,255,0.35)}
+
+.plan-cta{display:block;width:100%;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;padding:13px 20px;border-radius:10px;cursor:pointer;transition:all 0.2s;text-align:center;text-decoration:none;margin-bottom:28px;border:none}
+.plan-cta.default{background:var(--ink);color:var(--white)}
+.plan-cta.default:hover{background:var(--ink2);transform:translateY(-1px)}
+.plan-cta.lime{background:var(--lime);color:var(--ink)}
+.plan-cta.lime:hover{background:var(--lime2);transform:translateY(-1px)}
+.plan-cta.outline{background:none;border:2px solid rgba(255,255,255,0.15);color:var(--white)}
+.plan-cta.outline:hover{border-color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.05)}
+
+.trial-note{text-align:center;font-size:0.73rem;color:var(--slate);margin-bottom:28px;margin-top:-20px}
+.plan-card.featured .trial-note{color:rgba(255,255,255,0.35)}
+
+.features-label{font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate);margin-bottom:12px}
+.plan-card.featured .features-label{color:rgba(255,255,255,0.3)}
+.feature-list{list-style:none;display:flex;flex-direction:column;gap:9px;flex:1}
+.feature-item{display:flex;align-items:flex-start;gap:10px;font-size:0.84rem;color:var(--ink2);line-height:1.4}
+.plan-card.featured .feature-item{color:rgba(255,255,255,0.7)}
+.feature-check{width:18px;height:18px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px}
+.check-green{background:#F0FFF4;color:#16A34A}
+.check-lime{background:rgba(200,245,60,0.18);color:#5A7A00}
+.feature-item.muted{color:var(--slate);opacity:0.55}
+.plan-card.featured .feature-item.muted{color:rgba(255,255,255,0.25)}
+.feature-check.muted{background:var(--mist);color:var(--slate)}
+
+/* COMPARISON TABLE */
+.compare-section{padding:60px 5vw 80px;background:var(--white)}
+.section-label{font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--slate);text-align:center;margin-bottom:10px}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:var(--ink);text-align:center;margin-bottom:48px}
+
+.compare-wrap{max-width:1000px;margin:0 auto;overflow-x:auto}
+.compare-table{width:100%;border-collapse:collapse}
+.compare-table th{padding:14px 20px;text-align:center;font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;color:var(--ink);border-bottom:2px solid var(--border)}
+.compare-table th:first-child{text-align:left;width:38%}
+.compare-table th.featured-col{background:var(--ink);color:var(--lime);border-radius:12px 12px 0 0}
+.compare-table td{padding:13px 20px;font-size:0.84rem;color:var(--ink2);border-bottom:1px solid var(--mist);text-align:center}
+.compare-table td:first-child{text-align:left;color:var(--ink);font-weight:500}
+.compare-table td.featured-col{background:rgba(10,14,26,0.03)}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table tr:last-child td.featured-col{border-radius:0 0 12px 12px}
+.compare-table tbody tr:hover td{background:var(--mist)}
+.compare-table tbody tr:hover td.featured-col{background:rgba(10,14,26,0.05)}
+.cat-row td{background:var(--mist)!important;font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate);padding:8px 20px}
+.cat-row td.featured-col{background:rgba(10,14,26,0.06)!important}
+.check-yes{color:#16A34A;font-size:1rem}
+.check-no{color:#D1D5DB;font-size:1rem}
+.check-lime-icon{color:var(--lime2);font-size:1rem}
+
+/* FAQ */
+.faq-section{padding:60px 5vw 80px;background:var(--mist)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 auto}
+.faq-item{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:20px;cursor:pointer;transition:box-shadow 0.2s}
+.faq-item:hover{box-shadow:0 4px 16px rgba(0,0,0,0.06)}
+.faq-q{font-size:0.9rem;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.faq-icon{flex-shrink:0;color:var(--slate);transition:transform 0.25s;margin-top:2px}
+.faq-item.open .faq-icon{transform:rotate(45deg);color:var(--ink)}
+.faq-a{font-size:0.84rem;color:var(--slate);line-height:1.65;margin-top:12px;display:none}
+.faq-item.open .faq-a{display:block}
+
+/* CTA STRIP */
+.cta-strip{background:var(--ink);padding:70px 5vw;text-align:center;position:relative;overflow:hidden}
+.cta-strip::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(200,245,60,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,245,60,0.04) 1px,transparent 1px);background-size:40px 40px}
+.cta-strip::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(200,245,60,0.07) 0%,transparent 60%);pointer-events:none}
+.cta-inner{position:relative;z-index:1}
+.cta-title{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;color:var(--white);margin-bottom:12px;line-height:1.2}
+.cta-sub{font-size:0.95rem;color:rgba(255,255,255,0.45);margin-bottom:32px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--ink);padding:40px 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;border-top:1px solid rgba(255,255,255,0.06)}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--white);display:flex;align-items:center;gap:8px;text-decoration:none}
+.footer-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap}
+.footer-links a{font-size:0.84rem;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:rgba(255,255,255,0.8)}
+.footer-copy{font-size:0.78rem;color:rgba(255,255,255,0.2)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.fu{opacity:0;animation:fadeUp 0.5s ease forwards}
+.fu1{animation-delay:0.05s}.fu2{animation-delay:0.12s}.fu3{animation-delay:0.2s}
+
+@media(max-width:900px){.plans-grid{grid-template-columns:1fr}.faq-grid{grid-template-columns:1fr}.nav-links{display:none}}
+
+/* ── COOKIE BANNER ─────────────────────────────────────────────── */
+.cookie-banner {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 16px 32px;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.25);
+}
+.cookie-banner.visible { transform: translateY(0); }
+.cookie-icon { font-size: 22px; flex-shrink: 0; }
+.cookie-text { flex: 1; min-width: 240px; }
+.cookie-title { font-size: 0.875rem; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+.cookie-desc {
+  font-size: 0.78rem; color: rgba(255,255,255,0.45); line-height: 1.5;
+}
+.cookie-desc a { color: rgba(255,255,255,0.6); text-underline-offset: 2px; }
+.cookie-desc a:hover { color: var(--white); }
+.cookie-btns { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+.cookie-btn {
+  font-family: "DM Sans", sans-serif; font-size: 0.82rem; font-weight: 500;
+  padding: 8px 16px; border-radius: 8px; cursor: pointer;
+  transition: all 0.18s; white-space: nowrap;
+}
+.cookie-btn.accept { background: var(--lime); color: var(--ink); border: none; }
+.cookie-btn.accept:hover { background: var(--lime2); }
+.cookie-btn.necessary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); }
+.cookie-btn.necessary:hover { background: rgba(255,255,255,0.14); color: var(--white); }
+.cookie-btn.decline { background: none; border: none; color: rgba(255,255,255,0.35); font-size: 0.78rem; padding: 8px 10px; }
+.cookie-btn.decline:hover { color: rgba(255,255,255,0.6); }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="terravo-homepage.html" class="nav-logo">
+    <span>T</span> Terravo
+  </a>
+  <ul class="nav-links">
+    <li><a href="terravo-homepage.html#how">How it works</a></li>
+    <li><a href="terravo-homepage.html#strategies">Strategies</a></li>
+    <li><a href="terravo-pricing.html" class="active">Pricing</a></li>
+    <li><a href="terravo-dashboard.html">Dashboard</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="terravo-signin.html" class="btn-ghost">Sign in</a>
+    <a href="terravo-onboarding.html" class="btn-primary">Get started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="pricing-hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow fu fu1">Pricing</div>
+    <h1 class="hero-title fu fu2">Simple pricing.<br><em>Powerful analysis.</em></h1>
+    <p class="hero-sub fu fu3">Start free, upgrade when you're ready. Every plan includes the full three-strategy scorecard. Cancel anytime.</p>
+    <div class="billing-toggle fu fu3" id="billingToggleWrap">
+      <span class="bill-label active" id="monthlyLbl" onclick="setBilling(false)">Monthly</span>
+      <div class="toggle-track" id="billingTrack" onclick="toggleBilling()"><div class="toggle-thumb"></div></div>
+      <span class="bill-label" id="annualLbl" onclick="setBilling(true)">Annual</span>
+      <span class="save-pill">Save 20%</span>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans-section">
+  <div class="plans-grid" id="plansGrid">
+    <!-- rendered by JS -->
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="compare-section">
+  <div class="section-label">Full comparison</div>
+  <h2 class="section-title">Everything side by side</h2>
+  <div class="compare-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Starter</th>
+          <th class="featured-col">Pro ✦</th>
+          <th>Agency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="cat-row"><td colspan="4">Analysis & Reports</td></tr>
+        <tr><td>Property analyses / month</td><td>10</td><td class="featured-col">Unlimited</td><td>Unlimited</td></tr>
+        <tr><td>Three-strategy scorecard</td><td><span class="check-yes">✓</span></td><td class="featured-col"><span class="check-lime-icon">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+        <tr><td>AI recommendation</td><td><span class="check-yes">✓</span></td><td class="featured-col"><span class="check-lime-icon">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+        <tr><td>PDF report download</td><td>Basic</td><td class="featured-col">Full + shareable</td><td>White-label</td></tr>
+        <tr><td>Historical trend data</td><td><span class="check-no">—</span></td><td class="featured-col"><span class="check-lime-icon">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+        <tr><td>Comparable properties</td><td><span class="check-no">—</span></td><td class="featured-col"><span class="check-lime-icon">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+
+        <tr class="cat-row"><td colspan="4">Portfolio & Tracking</td></tr>
+        <tr><td>Portfolio tracker</td><td><span class="check-no">—</span></td><td class="featured-col"><span class="check-lime-icon">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+        <tr><td>Saved properties</td><td>5 max</td><td class="featured-col">50 max</td><td>Unlimited</td></tr>
+        <tr><td>Email alerts on watched properties</td><td><span class="check-no">—</span></td><td class="featured-col"><span class="check-lime-icon">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+        <tr><td>Price change notifications</td><td><span class="check-no">—</span></td><td class="featured-col"><span class="check-lime-icon">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+
+        <tr class="cat-row"><td colspan="4">Team & Advanced</td></tr>
+        <tr><td>Team seats</td><td>1</td><td class="featured-col">1</td><td>Up to 10</td></tr>
+        <tr><td>White-label PDF branding</td><td><span class="check-no">—</span></td><td class="featured-col"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+        <tr><td>API access</td><td><span class="check-no">—</span></td><td class="featured-col"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+        <tr><td>Priority support</td><td><span class="check-no">—</span></td><td class="featured-col"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+
+        <tr class="cat-row"><td colspan="4">Support</td></tr>
+        <tr><td>Email support</td><td><span class="check-yes">✓</span></td><td class="featured-col"><span class="check-lime-icon">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+        <tr><td>Live chat support</td><td><span class="check-no">—</span></td><td class="featured-col"><span class="check-lime-icon">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+        <tr><td>Dedicated account manager</td><td><span class="check-no">—</span></td><td class="featured-col"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-label">FAQ</div>
+  <h2 class="section-title">Common questions</h2>
+  <div class="faq-grid" id="faqGrid"></div>
+</section>
+
+<!-- CTA -->
+<section class="cta-strip">
+  <div class="cta-inner">
+    <h2 class="cta-title">Start analysing properties today.</h2>
+    <p class="cta-sub">No credit card required for Starter. Upgrade when you're ready.</p>
+    <div class="cta-btns">
+      <a href="terravo-onboarding.html" class="btn-lime">Get started free →</a>
+      <a href="terravo-dashboard.html" class="btn-ghost" style="color:rgba(255,255,255,0.6)">See a live report</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <span style="display:inline-flex;background:var(--lime);color:var(--ink);width:24px;height:24px;border-radius:5px;align-items:center;justify-content:center;font-size:12px;font-weight:800">T</span>
+    Terravo
+  </div>
+  <ul class="footer-links">
+    <li><a href="terravo-homepage.html">Product</a></li>
+    <li><a href="terravo-pricing.html">Pricing</a></li>
+    <li><a href="terravo-dashboard.html">Dashboard</a></li>
+    <li><a href="terravo-homepage.html#about">About</a></li>
+    <li><a href="terravo-privacy.html">Privacy</a></li>
+    <li><a href="terravo-terms.html">Terms</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Terravo Technologies Inc. All rights reserved.</p>
+</footer>
+
+<script>
+let annual = false;
+const plans = [
+  {id:'starter',name:'Starter',desc:'For curious investors just getting started.',monthly:29,annual:23,cta:'Get started',ctaCls:'default',trial:null,badge:null,features:[
+    {t:'10 property analyses / month',y:true},{t:'Full three-strategy scorecard',y:true},{t:'AI recommendation',y:true},{t:'Basic PDF report',y:true},{t:'5 saved properties',y:true},
+    {t:'Portfolio tracker',y:false},{t:'Email alerts',y:false},{t:'Historical data',y:false}
+  ]},
+  {id:'pro',name:'Pro',desc:'For active investors doing serious research.',monthly:79,annual:63,cta:'Start free trial',ctaCls:'lime',trial:'14-day free trial included',badge:'Most popular',features:[
+    {t:'Unlimited analyses',y:true},{t:'Full three-strategy scorecard',y:true},{t:'AI recommendation',y:true},{t:'Shareable PDF reports',y:true},{t:'50 saved properties',y:true},
+    {t:'Portfolio tracker',y:true},{t:'Email alerts on watched properties',y:true},{t:'Historical trend data',y:true}
+  ]},
+  {id:'agency',name:'Agency',desc:"For buyer's agents and investment advisors.",monthly:249,annual:199,cta:'Contact us',ctaCls:'outline',trial:null,badge:null,features:[
+    {t:'Everything in Pro',y:true},{t:'10 team seats',y:true},{t:'White-label PDF reports',y:true},{t:'API access',y:true},{t:'Unlimited saved properties',y:true},
+    {t:'Dedicated account manager',y:true},{t:'Priority support',y:true},{t:'Custom onboarding',y:true}
+  ]}
+];
+const faqs = [
+  {q:'Is there a free trial?',a:'Yes — the Pro plan includes a 14-day free trial with no credit card required. Starter is free to sign up and includes 10 analyses per month.'},
+  {q:'Can I cancel anytime?',a:'Absolutely. There are no long-term contracts. Cancel from your account settings at any time and your plan continues until the end of the billing period.'},
+  {q:'What property data does Terravo use?',a:'We pull from MLS listing data, Statistics Canada, municipal zoning records, Airbnb market data, CMHC housing reports, and a range of local rental platforms across Canada.'},
+  {q:'Does Terravo work outside Canada?',a:'Currently Terravo covers all major Canadian cities. US and UK coverage is on the roadmap for late 2026. Join the waitlist to be notified.'},
+  {q:'What is the AI recommendation based on?',a:'Our AI weighs over 40 data points including occupancy rates, local STR regulations, vacancy risk, suburb momentum, and comparable sales to determine the optimal strategy for each property.'},
+  {q:'Can I share reports with clients?',a:'On Pro and Agency plans, yes — you can generate a shareable link or download a branded PDF. Agency plans include full white-label branding with your firm\'s logo.'},
+  {q:'What happens after my trial ends?',a:"You'll be notified by email before your trial ends. If you don't upgrade, your account moves to a free Starter plan — you won't be charged."},
+  {q:'Do you offer team or volume discounts?',a:'Agency plans include up to 10 seats. For larger teams or custom enterprise pricing, contact us at hello@terravo.io.'}
+];
+
+function renderPlans() {
+  document.getElementById('plansGrid').innerHTML = plans.map(p => {
+    const isFeat = p.id === 'pro';
+    const price = annual ? p.annual : p.monthly;
+    const annualNote = annual ? `Billed $${price*12}/year` : 'Billed monthly';
+    return `<div class="plan-card ${isFeat?'featured':''}">
+      ${isFeat?'<div class="featured-glow"></div>':''}
+      <div class="plan-badge-wrap">${p.badge?`<span class="plan-badge ${isFeat?'feat':'pop'}">${p.badge}</span>`:''}</div>
+      <div class="plan-name">${p.name}</div>
+      <div class="plan-desc">${p.desc}</div>
+      <div class="plan-price"><span class="price-amount">$${price}</span><span class="price-period">/mo</span></div>
+      <div class="price-annual-note">${annualNote}</div>
+      <a href="terravo-onboarding.html" class="plan-cta ${p.ctaCls}">${p.cta}</a>
+      ${p.trial?`<div class="trial-note">${p.trial}</div>`:''}
+      <div class="features-label">What's included</div>
+      <ul class="feature-list">${p.features.map(f=>`<li class="feature-item ${f.y?'':'muted'}"><span class="feature-check ${isFeat?(f.y?'check-lime':'muted'):'check-green'}">${f.y?'✓':'—'}</span>${f.t}</li>`).join('')}</ul>
+    </div>`;
+  }).join('');
+}
+
+function renderFaq() {
+  document.getElementById('faqGrid').innerHTML = faqs.map((f,i)=>`
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">${f.q}<svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+      <div class="faq-a">${f.a}</div>
+    </div>`).join('');
+}
+
+function toggleFaq(el) { el.classList.toggle('open'); }
+
+function toggleBilling() { setBilling(!annual); }
+function setBilling(v) {
+  annual = v;
+  document.getElementById('billingTrack').classList.toggle('on', v);
+  document.getElementById('monthlyLbl').classList.toggle('active', !v);
+  document.getElementById('annualLbl').classList.toggle('active', v);
+  renderPlans();
+}
+
+document.addEventListener('DOMContentLoaded', () => { renderPlans(); renderFaq(); });
+</script>
+
+<!-- Cookie Banner -->
+<div class="cookie-banner" id="cookieBanner">
+  <span class="cookie-icon">🍪</span>
+  <div class="cookie-text">
+    <div class="cookie-title">We use cookies</div>
+    <div class="cookie-desc">We use essential cookies to keep you signed in, and optional analytics cookies to improve the product. See our <a href="terravo-privacy.html">Privacy Policy</a> for details.</div>
+  </div>
+  <div class="cookie-btns">
+    <button class="cookie-btn accept" onclick="setCookieConsent('all')">Accept all</button>
+    <button class="cookie-btn necessary" onclick="setCookieConsent('necessary')">Necessary only</button>
+    <button class="cookie-btn decline" onclick="setCookieConsent('decline')">Decline</button>
+  </div>
+</div>
+<script>
+(function(){
+  if(!localStorage.getItem('tv_cookie_consent')){
+    setTimeout(()=>{
+      const b=document.getElementById('cookieBanner');
+      if(b) b.classList.add('visible');
+    },1200);
+  }
+})();
+function setCookieConsent(val){
+  localStorage.setItem('tv_cookie_consent', val);
+  const b=document.getElementById('cookieBanner');
+  if(b){ b.style.transition='transform 0.3s ease'; b.style.transform='translateY(100%)'; }
+}
+</script>
+
+</body>
+</html>

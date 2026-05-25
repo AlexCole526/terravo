@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terravo — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0A0E1A;--ink2:#1C2340;--lime:#C8F53C;--lime2:#A8D820;--teal:#3DD9C5;--blue:#5B8BF5;--slate:#6B7A99;--mist:#F0F2F8;--white:#FFFFFF;--border:#E2E6F0;--red:#EF4444}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--mist);color:var(--ink)}
+
+.page{min-height:100vh;display:grid;grid-template-columns:400px 1fr}
+
+/* LEFT */
+.left-panel{background:var(--ink);display:flex;flex-direction:column;padding:40px;position:relative;overflow:hidden;min-height:100vh}
+.left-panel::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(200,245,60,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,245,60,0.04) 1px,transparent 1px);background-size:36px 36px}
+.left-glow{position:absolute;top:-80px;right:-60px;width:440px;height:440px;background:radial-gradient(circle,rgba(200,245,60,0.1) 0%,transparent 55%);pointer-events:none}
+.left-glow2{position:absolute;bottom:-60px;left:-60px;width:360px;height:360px;background:radial-gradient(circle,rgba(61,217,197,0.07) 0%,transparent 55%);pointer-events:none}
+.lp-inner{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
+.lp-logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-bottom:auto}
+.logo-badge{width:30px;height:30px;border-radius:7px;background:var(--lime);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.lp-logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--white)}
+
+.lp-feature-list{margin-top:auto;margin-bottom:40px;display:flex;flex-direction:column;gap:16px}
+.lp-feature{display:flex;align-items:flex-start;gap:14px}
+.lp-feat-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.lp-feat-title{font-size:0.875rem;font-weight:600;color:var(--white);margin-bottom:2px}
+.lp-feat-desc{font-size:0.75rem;color:rgba(255,255,255,0.4);line-height:1.4}
+
+.lp-users{display:flex;align-items:center;gap:10px;margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.07)}
+.user-avatars{display:flex}
+.u-av{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin-left:-8px}
+.u-av:first-child{margin-left:0}
+.users-text{font-size:0.78rem;color:rgba(255,255,255,0.4)}
+.users-text strong{color:rgba(255,255,255,0.7)}
+
+/* RIGHT */
+.right-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px;background:var(--mist);position:relative}
+
+.form-box{width:100%;max-width:460px}
+.form-header{margin-bottom:32px;text-align:center}
+.form-eyebrow{font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--slate);margin-bottom:8px}
+.form-title{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:var(--ink);margin-bottom:6px}
+.form-sub{font-size:0.875rem;color:var(--slate)}
+
+/* OAuth */
+.oauth-btns{display:flex;gap:10px;margin-bottom:20px}
+.oauth-btn{flex:1;background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'DM Sans',sans-serif;font-size:0.84rem;font-weight:500;color:var(--ink);cursor:pointer;transition:all 0.2s}
+.oauth-btn:hover{border-color:var(--ink);background:#FAFBFF}
+.oauth-divider{display:flex;align-items:center;gap:14px;margin:20px 0}
+.oauth-line{flex:1;height:1px;background:var(--border)}
+.oauth-text{font-size:0.78rem;color:var(--slate);white-space:nowrap}
+
+/* Fields */
+.form-group{margin-bottom:16px}
+.field-label{font-size:0.8rem;font-weight:500;color:var(--ink);display:block;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.field-label a{font-size:0.78rem;color:var(--slate);text-decoration:underline;text-underline-offset:2px;font-weight:400;transition:color 0.2s}
+.field-label a:hover{color:var(--ink)}
+.field-wrap{position:relative}
+.field-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--slate);pointer-events:none}
+.field-input{width:100%;background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px 12px 40px;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--ink);outline:none;transition:border-color 0.2s,box-shadow 0.2s;-webkit-appearance:none}
+.field-input::placeholder{color:#BCC4D8}
+.field-input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(10,14,26,0.07)}
+.field-input.error{border-color:var(--red)}
+.field-error{font-size:0.73rem;color:var(--red);margin-top:5px;display:none}
+.field-error.show{display:block}
+
+.pw-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--slate);transition:color 0.2s;padding:2px;display:flex;align-items:center}
+.pw-toggle:hover{color:var(--ink)}
+
+.remember-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.check-label{display:flex;align-items:center;gap:8px;font-size:0.84rem;color:var(--slate);cursor:pointer}
+.check-label input[type="checkbox"]{width:15px;height:15px;accent-color:var(--ink);cursor:pointer}
+
+.submit-btn{width:100%;background:var(--ink);color:var(--white);border:none;border-radius:10px;padding:14px 22px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px}
+.submit-btn:hover{background:var(--ink2);transform:translateY(-1px)}
+.submit-btn.loading{pointer-events:none;opacity:0.7}
+
+.form-footer{text-align:center;font-size:0.84rem;color:var(--slate)}
+.form-footer a{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:2px}
+
+/* Error banner */
+.error-banner{background:#FFF0F0;border:1.5px solid #FCA5A5;border-radius:10px;padding:12px 16px;margin-bottom:18px;display:none;align-items:flex-start;gap:10px}
+.error-banner.show{display:flex}
+.error-banner-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.error-banner-text{font-size:0.84rem;color:#991B1B;line-height:1.4}
+
+/* Loading overlay */
+.loading-overlay{position:fixed;inset:0;background:rgba(10,14,26,0.85);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.loading-overlay.show{opacity:1;pointer-events:all}
+.loading-box{background:var(--white);border-radius:20px;padding:40px 48px;text-align:center;max-width:340px;animation:popIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both}
+@keyframes popIn{from{transform:scale(0.85);opacity:0}to{transform:scale(1);opacity:1}}
+.loading-spinner{width:44px;height:44px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--ink);animation:spin 0.7s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--ink);margin-bottom:4px}
+.loading-sub{font-size:0.82rem;color:var(--slate)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.form-box{animation:fadeUp 0.4s ease both}
+
+@media(max-width:800px){.page{grid-template-columns:1fr}.left-panel{display:none}.right-panel{padding:40px 24px}}
+
+/* ── MOBILE NAV ─────────────────────────────────────────────── */
+.mobile-nav-toggle {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  color: rgba(255,255,255,0.7); padding: 6px;
+  border-radius: 6px; transition: color 0.2s, background 0.2s;
+  align-items: center; justify-content: center;
+}
+.mobile-nav-toggle:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+
+.mobile-sidebar-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(10,14,26,0.6); z-index: 200;
+  backdrop-filter: blur(2px);
+}
+.mobile-sidebar-overlay.open { display: block; }
+
+.sidebar.mobile-open {
+  transform: translateX(0) !important;
+}
+
+@media (max-width: 900px) {
+  .mobile-nav-toggle { display: flex; }
+  .app-body { overflow: visible; }
+  .sidebar {
+    position: fixed !important; top: 60px; left: 0; bottom: 0;
+    z-index: 201; transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+  }
+  .main { overflow-y: auto; }
+}
+
+/* ── COOKIE BANNER ─────────────────────────────────────────────── */
+.cookie-banner {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 16px 32px;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.25);
+}
+.cookie-banner.visible { transform: translateY(0); }
+.cookie-icon { font-size: 22px; flex-shrink: 0; }
+.cookie-text { flex: 1; min-width: 240px; }
+.cookie-title { font-size: 0.875rem; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+.cookie-desc {
+  font-size: 0.78rem; color: rgba(255,255,255,0.45); line-height: 1.5;
+}
+.cookie-desc a { color: rgba(255,255,255,0.6); text-underline-offset: 2px; }
+.cookie-desc a:hover { color: var(--white); }
+.cookie-btns { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+.cookie-btn {
+  font-family: "DM Sans", sans-serif; font-size: 0.82rem; font-weight: 500;
+  padding: 8px 16px; border-radius: 8px; cursor: pointer;
+  transition: all 0.18s; white-space: nowrap;
+}
+.cookie-btn.accept { background: var(--lime); color: var(--ink); border: none; }
+.cookie-btn.accept:hover { background: var(--lime2); }
+.cookie-btn.necessary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); }
+.cookie-btn.necessary:hover { background: rgba(255,255,255,0.14); color: var(--white); }
+.cookie-btn.decline { background: none; border: none; color: rgba(255,255,255,0.35); font-size: 0.78rem; padding: 8px 10px; }
+.cookie-btn.decline:hover { color: rgba(255,255,255,0.6); }
+
+</style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-box">
+    <div class="loading-spinner"></div>
+    <div class="loading-title">Signing you in…</div>
+    <div class="loading-sub">Taking you to your dashboard.</div>
+  </div>
+</div>
+
+<div class="page">
+  <aside class="left-panel">
+    <div class="left-glow"></div><div class="left-glow2"></div>
+    <div class="lp-inner">
+      <a href="terravo-homepage.html" class="lp-logo">
+        <div class="logo-badge">T</div>
+        <span class="lp-logo-text">Terravo</span>
+      </a>
+
+      <div class="lp-feature-list">
+        <div class="lp-feature">
+          <div class="lp-feat-icon" style="background:rgba(61,217,197,0.12)">⚡</div>
+          <div><div class="lp-feat-title">Three-strategy scoring</div><div class="lp-feat-desc">STR, LTR, and Capital Growth analysed in seconds for any Canadian property.</div></div>
+        </div>
+        <div class="lp-feature">
+          <div class="lp-feat-icon" style="background:rgba(200,245,60,0.12)">✦</div>
+          <div><div class="lp-feat-title">AI recommendation</div><div class="lp-feat-desc">Our AI tells you which strategy wins — and backs it up with data.</div></div>
+        </div>
+        <div class="lp-feature">
+          <div class="lp-feat-icon" style="background:rgba(91,139,245,0.12)">🏠</div>
+          <div><div class="lp-feat-title">Portfolio tracker</div><div class="lp-feat-desc">Save, compare, and track properties with automatic alerts on price changes.</div></div>
+        </div>
+        <div class="lp-feature">
+          <div class="lp-feat-icon" style="background:rgba(255,255,255,0.06)">📄</div>
+          <div><div class="lp-feat-title">Shareable PDF reports</div><div class="lp-feat-desc">Send a full analysis to your accountant, mortgage broker, or partner in one click.</div></div>
+        </div>
+      </div>
+
+      <div class="lp-users">
+        <div class="user-avatars">
+          <div class="u-av" style="background:#E8F4FF;color:#1D6FA4">MK</div>
+          <div class="u-av" style="background:#F0F8EC;color:#2E7D32">SR</div>
+          <div class="u-av" style="background:#FFF3E0;color:#E65100">JP</div>
+          <div class="u-av" style="background:#F5F3FF;color:#5B21B6">AL</div>
+        </div>
+        <span class="users-text">Joined by <strong>2,400+</strong> Canadian investors</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="right-panel">
+    <div class="form-box">
+      <div class="form-header">
+        <div class="form-eyebrow">Welcome back</div>
+        <h1 class="form-title">Sign in to Terravo</h1>
+        <p class="form-sub">Continue your property research where you left off.</p>
+      </div>
+
+      <div class="oauth-btns">
+        <button class="oauth-btn" onclick="simulateLogin()">
+          <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Continue with Google
+        </button>
+        <button class="oauth-btn" onclick="simulateLogin()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          Continue with Apple
+        </button>
+      </div>
+
+      <div class="oauth-divider"><div class="oauth-line"></div><span class="oauth-text">or sign in with email</span><div class="oauth-line"></div></div>
+
+      <div class="error-banner" id="errorBanner">
+        <span class="error-banner-icon">⚠️</span>
+        <div class="error-banner-text">That email or password doesn't match our records. Please try again or <a href="terravo-forgot-password.html" style="color:#991B1B">reset your password</a>.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">Email address</label>
+        <div class="field-wrap">
+          <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <input class="field-input" type="email" placeholder="john@example.com" id="email" onkeydown="if(event.key==='Enter')attemptSignIn()">
+        </div>
+        <div class="field-error" id="emailError">Please enter your email address.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">Password <a href="terravo-forgot-password.html">Forgot password?</a></label>
+        <div class="field-wrap">
+          <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input class="field-input" type="password" placeholder="Your password" id="password" onkeydown="if(event.key==='Enter')attemptSignIn()">
+          <button class="pw-toggle" onclick="togglePw()" id="pwToggle" type="button">
+            <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="field-error" id="passwordError">Please enter your password.</div>
+      </div>
+
+      <div class="remember-row">
+        <label class="check-label"><input type="checkbox" id="remember" checked> Remember me for 30 days</label>
+      </div>
+
+      <button class="submit-btn" onclick="attemptSignIn()" id="signInBtn">
+        Sign in
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+
+      <p class="form-footer">Don't have an account? <a href="terravo-onboarding.html">Create one free →</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+let pwVisible = false;
+let attempts = 0;
+
+function togglePw() {
+  pwVisible = !pwVisible;
+  const inp = document.getElementById('password');
+  inp.type = pwVisible ? 'text' : 'password';
+  document.getElementById('eyeIcon').style.opacity = pwVisible ? '0.4' : '1';
+}
+
+function attemptSignIn() {
+  const email = document.getElementById('email').value.trim();
+  const pw = document.getElementById('password').value;
+  let valid = true;
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  document.getElementById('emailError').classList.toggle('show', !emailOk);
+  document.getElementById('email').classList.toggle('error', !emailOk);
+  if (!emailOk) valid = false;
+  if (!pw) {
+    document.getElementById('passwordError').classList.add('show');
+    document.getElementById('password').classList.add('error');
+    valid = false;
+  } else {
+    document.getElementById('passwordError').classList.remove('show');
+    document.getElementById('password').classList.remove('error');
+  }
+  if (!valid) return;
+
+  attempts++;
+  // Simulate wrong credentials on first attempt for demo
+  if (attempts === 1 && email !== 'demo@terravo.io') {
+    document.getElementById('errorBanner').classList.add('show');
+    document.getElementById('email').classList.add('error');
+    document.getElementById('password').classList.add('error');
+    return;
+  }
+
+  document.getElementById('errorBanner').classList.remove('show');
+  document.getElementById('loadingOverlay').classList.add('show');
+  setTimeout(() => window.location = 'terravo-dashboard.html', 1600);
+}
+
+function simulateLogin() {
+  document.getElementById('loadingOverlay').classList.add('show');
+  setTimeout(() => window.location = 'terravo-dashboard.html', 1400);
+}
+</script>
+
+<div class="mobile-sidebar-overlay" id="mobileSidebarOverlay" onclick="closeMobileNav()"></div>
+<script>
+function openMobileNav(){
+  document.querySelector('.sidebar').classList.add('mobile-open');
+  document.getElementById('mobileSidebarOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeMobileNav(){
+  document.querySelector('.sidebar').classList.remove('mobile-open');
+  document.getElementById('mobileSidebarOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeMobileNav(); });
+</script>
+
+<!-- Cookie Banner -->
+<div class="cookie-banner" id="cookieBanner">
+  <span class="cookie-icon">🍪</span>
+  <div class="cookie-text">
+    <div class="cookie-title">We use cookies</div>
+    <div class="cookie-desc">We use essential cookies to keep you signed in, and optional analytics cookies to improve the product. See our <a href="terravo-privacy.html">Privacy Policy</a> for details.</div>
+  </div>
+  <div class="cookie-btns">
+    <button class="cookie-btn accept" onclick="setCookieConsent('all')">Accept all</button>
+    <button class="cookie-btn necessary" onclick="setCookieConsent('necessary')">Necessary only</button>
+    <button class="cookie-btn decline" onclick="setCookieConsent('decline')">Decline</button>
+  </div>
+</div>
+<script>
+(function(){
+  if(!localStorage.getItem('tv_cookie_consent')){
+    setTimeout(()=>{
+      const b=document.getElementById('cookieBanner');
+      if(b) b.classList.add('visible');
+    },1200);
+  }
+})();
+function setCookieConsent(val){
+  localStorage.setItem('tv_cookie_consent', val);
+  const b=document.getElementById('cookieBanner');
+  if(b){ b.style.transition='transform 0.3s ease'; b.style.transform='translateY(100%)'; }
+}
+</script>
+
+</body>
+</html>
