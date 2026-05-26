@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terravo — Back shortly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0A0E1A;--lime:#C8F53C;--lime2:#A8D820;--teal:#3DD9C5;--slate:#6B7A99;--white:#FFFFFF;--border:#E2E6F0}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--white);overflow:hidden}
+
+/* Grid bg */
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(200,245,60,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,245,60,0.04) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0}
+
+/* Glows */
+.glow1{position:fixed;top:-120px;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(200,245,60,0.07) 0%,transparent 55%);pointer-events:none;z-index:0}
+.glow2{position:fixed;bottom:-200px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(61,217,197,0.05) 0%,transparent 55%);pointer-events:none;z-index:0}
+
+/* Center */
+.center{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px}
+
+/* Logo */
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:56px}
+.logo-badge{width:32px;height:32px;border-radius:8px;background:var(--lime);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--ink)}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;color:var(--white)}
+
+/* Wrench */
+.icon-wrap{position:relative;margin-bottom:32px}
+.wrench{font-size:56px;display:block;animation:rock 2.5s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+.icon-dot{position:absolute;top:4px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.8)}}
+
+/* Text */
+.eyebrow{font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(200,245,60,0.7);margin-bottom:12px;animation:fadeUp 0.5s 0.1s ease both;opacity:0}
+.title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:12px;animation:fadeUp 0.5s 0.18s ease both;opacity:0}
+.sub{font-size:0.95rem;color:rgba(255,255,255,0.45);max-width:420px;line-height:1.65;margin-bottom:40px;animation:fadeUp 0.5s 0.26s ease both;opacity:0}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* Notify form */
+.notify-wrap{max-width:380px;width:100%;animation:fadeUp 0.5s 0.34s ease both;opacity:0}
+.notify-label{font-size:0.78rem;color:rgba(255,255,255,0.35);margin-bottom:10px}
+.notify-row{display:flex;gap:8px}
+.notify-input{flex:1;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.12);border-radius:9px;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:0.875rem;color:var(--white);outline:none;transition:border-color 0.2s}
+.notify-input::placeholder{color:rgba(255,255,255,0.25)}
+.notify-input:focus{border-color:rgba(200,245,60,0.5)}
+.notify-btn{background:var(--lime);color:var(--ink);border:none;border-radius:9px;padding:11px 18px;font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:600;cursor:pointer;transition:background 0.2s;white-space:nowrap}
+.notify-btn:hover{background:var(--lime2)}
+.notify-success{display:none;font-size:0.82rem;color:var(--lime);margin-top:8px;text-align:center}
+.notify-success.show{display:block}
+
+/* Footer */
+.maint-footer{position:fixed;bottom:0;left:0;right:0;z-index:1;padding:16px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,0.06)}
+.maint-footer-left{font-size:0.78rem;color:rgba(255,255,255,0.25)}
+.maint-footer-right{display:flex;gap:16px}
+.maint-footer-right a{font-size:0.78rem;color:rgba(255,255,255,0.25);text-decoration:none;transition:color 0.2s}
+.maint-footer-right a:hover{color:rgba(255,255,255,0.6)}
+
+</style>
+</head>
+<body>
+<div class="glow1"></div>
+<div class="glow2"></div>
+
+<div class="center">
+  <div class="logo">
+    <div class="logo-badge">T</div>
+    <span class="logo-text">Terravo</span>
+  </div>
+
+  <div class="icon-wrap">
+    <span class="wrench">🔧</span>
+    <div class="icon-dot"></div>
+  </div>
+
+  <div class="eyebrow">Scheduled maintenance</div>
+  <h1 class="title">We'll be back<br>very shortly.</h1>
+  <p class="sub">We're upgrading Terravo to make it faster and smarter. Maintenance usually takes less than an hour. Your data is safe.</p>
+
+  <!-- Notify me -->
+  <div class="notify-wrap">
+    <div class="notify-label">Get notified when we're back online</div>
+    <div class="notify-row">
+      <input class="notify-input" type="email" placeholder="your@email.com" id="notifyInput">
+      <button class="notify-btn" onclick="notifyMe()">Notify me</button>
+    </div>
+    <div class="notify-success" id="notifySuccess">✓ We'll email you the moment we're back online.</div>
+  </div>
+</div>
+
+<div class="maint-footer">
+  <span class="maint-footer-left">© 2026 Terravo Technologies Inc.</span>
+  <div class="maint-footer-right">
+    <a href="mailto:support@terravo.io">support@terravo.io</a>
+    <a href="#">Status page</a>
+    <a href="terravo-privacy.html">Privacy</a>
+  </div>
+</div>
+
+<script>
+// Notify me
+function notifyMe(){
+  const v = document.getElementById('notifyInput').value.trim();
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  if(!ok){ document.getElementById('notifyInput').style.borderColor='#EF4444'; return; }
+  document.getElementById('notifyInput').style.borderColor='rgba(200,245,60,0.5)';
+  document.getElementById('notifySuccess').classList.add('show');
+  document.getElementById('notifyInput').disabled = true;
+  document.querySelector('.notify-btn').disabled = true;
+  document.querySelector('.notify-btn').style.opacity = '0.5';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your weekly property digest — Terravo</title>
+</head>
+<body style="margin:0;padding:0;background-color:#F0F2F8;font-family:'DM Sans',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F0F2F8;padding:40px 20px">
+  <tr><td align="center">
+    <table role="presentation" width="100%" style="max-width:580px;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.07)">
+
+      <!-- Header -->
+      <tr>
+        <td style="background-color:#0A0E1A;padding:28px 40px">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td>
+                <table role="presentation" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td style="background:#C8F53C;border-radius:7px;width:28px;height:28px;text-align:center;vertical-align:middle">
+                      <span style="font-family:Georgia,serif;font-weight:900;font-size:13px;color:#0A0E1A;line-height:28px">T</span>
+                    </td>
+                    <td style="padding-left:10px;vertical-align:middle">
+                      <span style="font-family:Georgia,serif;font-weight:900;font-size:1.1rem;color:#ffffff">Terravo</span>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+              <td align="right" style="font-size:12px;color:rgba(255,255,255,0.4)">Week of {{week_of}}</td>
+            </tr>
+          </table>
+          <div style="padding:20px 0 4px">
+            <div style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(200,245,60,0.7);margin-bottom:6px">Weekly Digest</div>
+            <div style="font-family:Georgia,serif;font-size:1.4rem;font-weight:900;color:#ffffff;line-height:1.2">Your portfolio update,<br>{{first_name}}.</div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Portfolio summary strip -->
+      <tr>
+        <td style="background:#1C2340;padding:0 40px">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+              <td style="padding:16px 0;text-align:center;border-right:1px solid rgba(255,255,255,0.07)">
+                <div style="font-family:Georgia,serif;font-size:1.5rem;font-weight:900;color:#C8F53C">{{properties_count}}</div>
+                <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px;text-transform:uppercase;letter-spacing:0.06em">Properties</div>
+              </td>
+              <td style="padding:16px 0;text-align:center;border-right:1px solid rgba(255,255,255,0.07)">
+                <div style="font-family:Georgia,serif;font-size:1.5rem;font-weight:900;color:#3DD9C5">{{portfolio_value}}</div>
+                <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px;text-transform:uppercase;letter-spacing:0.06em">Est. value</div>
+              </td>
+              <td style="padding:16px 0;text-align:center">
+                <div style="font-family:Georgia,serif;font-size:1.5rem;font-weight:900;color:#ffffff">{{monthly_income}}</div>
+                <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px;text-transform:uppercase;letter-spacing:0.06em">Monthly income</div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+
+      <!-- Body -->
+      <tr>
+        <td style="padding:32px 40px 0">
+
+          <!-- Alerts section -->
+          <p style="margin:0 0 12px;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6B7A99">This week's alerts</p>
+
+          <!-- Alert item 1 -->
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #E2E6F0;border-radius:10px;margin-bottom:10px">
+            <tr>
+              <td style="padding:14px 16px">
+                <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+                  <tr>
+                    <td style="width:32px;height:32px;background:#FFF7ED;border-radius:8px;text-align:center;vertical-align:middle;font-size:14px">📉</td>
+                    <td style="padding-left:12px">
+                      <div style="font-size:13px;font-weight:600;color:#0A0E1A;margin-bottom:2px">{{alert_1_address}} — price dropped {{alert_1_drop}}</div>
+                      <div style="font-size:12px;color:#6B7A99">Score unchanged at {{alert_1_score}} · {{alert_1_time}}</div>
+                    </td>
+                    <td align="right" style="padding-left:12px">
+                      <a href="{{alert_1_url}}" style="display:inline-block;background:#F0F2F8;color:#0A0E1A;text-decoration:none;font-size:12px;font-weight:600;padding:6px 12px;border-radius:6px;white-space:nowrap">View →</a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+
+          <!-- Alert item 2 -->
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #E2E6F0;border-radius:10px;margin-bottom:24px">
+            <tr>
+              <td style="padding:14px 16px">
+                <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+                  <tr>
+                    <td style="width:32px;height:32px;background:#F0FFF4;border-radius:8px;text-align:center;vertical-align:middle;font-size:14px">📈</td>
+                    <td style="padding-left:12px">
+                      <div style="font-size:13px;font-weight:600;color:#0A0E1A;margin-bottom:2px">{{alert_2_address}} — neighbourhood median up {{alert_2_rise}}</div>
+                      <div style="font-size:12px;color:#6B7A99">Capital Growth score updated to {{alert_2_score}} · {{alert_2_time}}</div>
+                    </td>
+                    <td align="right" style="padding-left:12px">
+                      <a href="{{alert_2_url}}" style="display:inline-block;background:#F0F2F8;color:#0A0E1A;text-decoration:none;font-size:12px;font-weight:600;padding:6px 12px;border-radius:6px;white-space:nowrap">View →</a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+
+          <!-- Top property this week -->
+          <p style="margin:0 0 12px;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6B7A99">Top performer this week</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0A0E1A;border-radius:12px;margin-bottom:24px">
+            <tr>
+              <td style="padding:20px 22px">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td>
+                      <div style="font-size:11px;color:rgba(200,245,60,0.7);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px">Best STR score</div>
+                      <div style="font-size:15px;font-weight:700;color:#ffffff;margin-bottom:4px">{{top_property_address}}</div>
+                      <div style="font-size:12px;color:rgba(255,255,255,0.45)">{{top_property_details}}</div>
+                    </td>
+                    <td align="right">
+                      <div style="font-family:Georgia,serif;font-size:2rem;font-weight:900;color:#C8F53C;line-height:1">{{top_property_score}}</div>
+                      <div style="font-size:11px;color:rgba(255,255,255,0.3);text-align:right">/100</div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+
+          <!-- New listings nearby -->
+          <p style="margin:0 0 12px;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6B7A99">New listings in your areas</p>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px">
+            <tr>
+              <td style="padding:10px 0;border-bottom:1px solid #F0F2F8">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td style="font-size:13px;color:#0A0E1A;font-weight:500">{{listing_1_address}}</td>
+                    <td align="right" style="font-size:13px;color:#0A0E1A;font-weight:600">{{listing_1_price}}</td>
+                    <td style="padding-left:12px"><a href="{{listing_1_url}}" style="background:#F0F2F8;color:#0A0E1A;text-decoration:none;font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;white-space:nowrap">Analyse</a></td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:10px 0;border-bottom:1px solid #F0F2F8">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td style="font-size:13px;color:#0A0E1A;font-weight:500">{{listing_2_address}}</td>
+                    <td align="right" style="font-size:13px;color:#0A0E1A;font-weight:600">{{listing_2_price}}</td>
+                    <td style="padding-left:12px"><a href="{{listing_2_url}}" style="background:#F0F2F8;color:#0A0E1A;text-decoration:none;font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;white-space:nowrap">Analyse</a></td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:10px 0">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td style="font-size:13px;color:#0A0E1A;font-weight:500">{{listing_3_address}}</td>
+                    <td align="right" style="font-size:13px;color:#0A0E1A;font-weight:600">{{listing_3_price}}</td>
+                    <td style="padding-left:12px"><a href="{{listing_3_url}}" style="background:#F0F2F8;color:#0A0E1A;text-decoration:none;font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;white-space:nowrap">Analyse</a></td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+
+          <!-- CTA -->
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px">
+            <tr>
+              <td align="center">
+                <a href="{{dashboard_url}}" style="display:inline-block;background:#0A0E1A;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:13px 28px;border-radius:10px">Open my dashboard →</a>
+              </td>
+            </tr>
+          </table>
+
+        </td>
+      </tr>
+
+      <!-- Footer -->
+      <tr>
+        <td style="background:#F7F8FC;padding:20px 40px;border-top:1px solid #E2E6F0">
+          <p style="margin:0;font-size:12px;color:#9CA3AF;line-height:1.6">© 2026 Terravo Technologies Inc., Ottawa, ON<br>
+          You're receiving this because you have weekly digest enabled. <a href="{{notification_settings_url}}" style="color:#9CA3AF;text-decoration:underline">Manage notifications</a> · <a href="{{unsubscribe_url}}" style="color:#9CA3AF;text-decoration:underline">Unsubscribe</a><br>
+          <a href="{{privacy_url}}" style="color:#9CA3AF;text-decoration:underline">Privacy Policy</a> · <a href="{{terms_url}}" style="color:#9CA3AF;text-decoration:underline">Terms</a></p>
+        </td>
+      </tr>
+
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
